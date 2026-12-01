@@ -7,4 +7,4 @@ Cada versão vem com um ficheiro de controlo assinado pela CCM; o SIGA recusa qu
 
 Não há aqui código do SIGA nem dados de clientes.
 
-Contacto: WhatsApp +258 84 649 0285 · ☎ +258 87 421 6691
+Contacto: WhatsApp +258 84 649 0285 ou +258 84 383 4004 · ☎ +258 87 421 6691
