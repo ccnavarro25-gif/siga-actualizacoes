@@ -6,7 +6,8 @@ from mods import spans
 from defs import P, PAG_MIGRA, DIVIDA, CONTAB_PAG_RE, CONTAB_PAG_NEW, INICIO
 from v32 import P32, INSC
 from v33 import ROUP33, AREAS33, TEL33, PERFIS33
-NIVEL = int(os.environ.get('SIGA_NIVEL', '35'))
+from v36 import P36
+NIVEL = int(os.environ.get('SIGA_NIVEL', '36'))
 EXTRA_JS = []   # (ficheiro, nível mínimo)
 EXTRA_JS.append(('siga-precos.js', 32))
 EXTRA_JS.append(('siga-menus.js', 33))
@@ -38,6 +39,8 @@ def patch_mod(mid, h):
     if DIVIDA[0] in h: h = rep(h, DIVIDA[0], DIVIDA[1], 1, mid + ':divida')
     if NIVEL >= 32:
         for old, new, n in P32.get(mid, []): h = rep(h, old, new, n, mid + ':32')
+        if NIVEL >= 36:
+            for old, new, n in P36.get(mid, []): h = rep(h, old, new, n, mid + ':36')
         if mid == 'inscricao':
             i = h.rfind('</script>'); assert i > 0; h = h[:i] + INSC[INSC.index('\n// ----'):] .replace('</script>', '') + h[i:]
     if mid == 'contabilidade':

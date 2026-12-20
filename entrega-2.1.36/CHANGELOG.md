@@ -1,4 +1,4 @@
-# SIGA — alterações da 2.1.30 à 2.1.35
+# SIGA — alterações da 2.1.30 à 2.1.36
 
 Todas estas versões foram feitas por cima da **2.1.29 publicada** (computador, demonstração, telemóvel e Dono).
 Cada versão inclui a anterior. Nenhuma foi publicada aos clientes.
@@ -78,3 +78,34 @@ Regra seguida em todas: **os pagamentos já registados não se apagam nem mudam 
 - Turmas e disciplinas, regras da educação nacional e avaliação de desempenho
 - Notas Cambridge (só para escolas com o currículo Cambridge activado)
 - Tema Ardósia, protecção da vista e idioma de cada pessoa; pagamentos parciais e adiantados mais claros
+
+## 2.1.36 — ensino: tudo no Notas e Boletins, cada professor com o seu
+Pedido da Ceci depois da revisão do ensino («Corrige tudo»). Uma escola que não use as opções novas fica a calcular e a mostrar tudo como antes.
+- **Uma só lista de turmas**: Professor › Turmas e disciplinas e as Notas Cambridge passam a usar as turmas e as notas do
+  módulo Notas e Boletins (`liveData.notas`, `notas_escola_v1`). Na primeira abertura, o que foi feito na 2.1.34/2.1.35
+  (`siga_turmas.turmas_v1`, `siga_cambridge`) passa uma vez para o Notas, juntando por classe e letra, sem apagar nada
+  (as chaves antigas ficam; marca `siga_turmas.migrado_236`). Notas já lançadas nunca são substituídas.
+- **Regras que contam**: as disciplinas por classe (Configurações › Regras) são as «Disciplinas padrão» do Notas; o separador
+  Avaliação das Regras mexe na fórmula, tipo de escola, ACS, coeficiente e nota positiva do próprio Notas.
+- **Cada professor vê e lança só o seu**: professor da turma (monodocência, 1.ª–6.ª) ou por disciplina (novo campo dentro da
+  turma). Com a conta do professor: só as suas turmas e disciplinas; faltas, boletins e análise só para o professor/director da
+  turma; não cria nem muda turmas nem professores; não vê ⚙️ Regras. Direcção, Coordenação e aprovadores vêem tudo.
+  Enquanto nenhum professor com conta no SIGA estiver atribuído, todos vêem tudo, como antes.
+- **Exames da 6.ª** configuráveis (Regras › Avaliação): Português e Matemática por defeito (PCEP 2020); Ciências Naturais e Sociais
+  prontos a marcar (em 2024 houve exame das quatro). O 📝 por turma continua a mandar.
+- **EVO** só a partir da 5.ª (a linha 4.ª–5.ª das regras guardadas pela 2.1.34 é separada sozinha). **AT** em vez de ACP nos ecrãs.
+  **MEC** em vez de MINEDH.
+- **Comportamento** pelas faltas injustificadas (nova coluna em «Faltas e observações»; tabela editável, por defeito a do PCEP 2020
+  art. 49, sobre o total do ano); aparece no boletim só quando há faltas injustificadas lançadas.
+- **2.ª chamada** de exame (novo «trimestre» E2; conta quando não há nota na 1.ª chamada).
+- **Reprovações**: campo por aluno no Boletim; quando não passa e chegou ao limite do ciclo, a situação avisa (limites editáveis:
+  Primário 1 por ciclo, Secundário 2 e 1).
+- **Documentos** (Boletins): livro de termos de frequência e de exame da turma, declaração de notas (certificado se concluiu
+  a 6.ª/9.ª/12.ª), ficha-cadastro do aluno. Marcados como modelo do SIGA, a confirmar com o modelo oficial.
+- **Ensino bilingue**: opção nas Regras que junta a língua moçambicana (nome escolhido pela escola) às disciplinas da 1.ª à 6.ª.
+- Cambridge no Notas: peso do classwork (`camPeso`) e letras até G só quando a escola as define; sem isso, igual a antes.
+
+### Nota curta para o versao*.json
+«2.1.36: turmas, regras e notas Cambridge num só sítio (Notas e Boletins); cada professor vê só as suas turmas; exames da 6.ª,
+comportamento, 2.ª chamada, livro de termos, declarações e ficha-cadastro.»
+

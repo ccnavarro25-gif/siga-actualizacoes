@@ -1,6 +1,9 @@
-/* SIGA 2.1.34 (teste) — Professor › Turmas e disciplinas, Configurações › Regras da educação nacional
+/* SIGA 2.1.36 (teste) — Professor › Turmas e disciplinas, Configurações › Regras da educação nacional
    (com o sistema Cambridge desligado por defeito) e RH › Avaliação de desempenho (critérios em Configurações).
-   Tudo novo e guardado à parte (liveData.siga_turmas e liveData.siga_avaliacao): não muda alunos, pagamentos nem notas. */
+   2.1.36: as turmas são as MESMAS do módulo Notas e Boletins (liveData.notas, notas_escola_v1): uma só lista.
+   As regras (disciplinas por classe, exames da 6.ª, bilingue, comportamento, reprovações) contam no Notas e Boletins.
+   As turmas da 2.1.34/2.1.35 (liveData.siga_turmas.turmas_v1, liveData.siga_cambridge) passam uma vez para o Notas
+   sem apagar nada (as chaves antigas ficam). W.sigaEnsino diz que turmas e disciplinas cada professor vê. */
 (function (W) {
   if (W.__sigaTurmas) return; W.__sigaTurmas = true;
   var D = W.document, U = W.sigaMenusUtil; if (!U) return;
@@ -17,46 +20,104 @@
 
   // ================================================================ regras da educação nacional (oficiais por defeito)
   var DISC_P1 = ['Português', 'Matemática', 'Educação Física'];
+  var DISC_P4 = ['Português', 'Matemática', 'Ciências Sociais', 'Ciências Naturais', 'Educação Física'];
   var DISC_P2 = ['Português', 'Matemática', 'Ciências Sociais', 'Ciências Naturais', 'Educação Visual e Ofícios', 'Educação Física'];
   var DISC_S1 = ['Português', 'Inglês', 'Matemática', 'Biologia', 'Química', 'Física', 'História', 'Geografia', 'Educação Física', 'Educação Visual', 'TIC'];
-  var DISC_S2 = ['Português', 'Inglês', 'Matemática', 'Biologia', 'Química', 'Física', 'História', 'Geografia', 'Filosofia', 'Educação Física', 'TIC'];
+  var DISC_S2 = DISC_S1.slice();   // 2.1.36: igual às disciplinas padrão do Notas e Boletins (a escola acrescenta Filosofia, etc.)
   var OFICIAIS = {
     limite: 40,
     classes: [
       {de: 1, ate: 2, nivel: 'Primário · 1.º ciclo', regime: 'mono', disc: DISC_P1, fim: 'Transição'},
       {de: 3, ate: 3, nivel: 'Primário · 1.º ciclo', regime: 'mono', disc: DISC_P1, fim: 'Avaliação final (AF)'},
-      {de: 4, ate: 5, nivel: 'Primário · 2.º ciclo', regime: 'mono', disc: DISC_P2, fim: 'Transição'},
-      {de: 6, ate: 6, nivel: 'Primário · 2.º ciclo', regime: 'mono', disc: DISC_P2, fim: 'Exame: Português e Matemática'},
+      {de: 4, ate: 4, nivel: 'Primário · 2.º ciclo', regime: 'mono', disc: DISC_P4, fim: 'Transição'},
+      {de: 5, ate: 5, nivel: 'Primário · 2.º ciclo', regime: 'mono', disc: DISC_P2, fim: 'Transição'},
+      {de: 6, ate: 6, nivel: 'Primário · 2.º ciclo', regime: 'mono', disc: DISC_P2, fim: 'Exame (disciplinas em Avaliação)'},
       {de: 7, ate: 8, nivel: 'Secundário · 1.º ciclo', regime: 'disc', disc: DISC_S1, fim: 'Transição'},
       {de: 9, ate: 9, nivel: 'Secundário · 1.º ciclo', regime: 'disc', disc: DISC_S1, fim: 'Exame'},
       {de: 10, ate: 11, nivel: 'Secundário · 2.º ciclo', regime: 'disc', disc: DISC_S2, fim: 'Transição'},
       {de: 12, ate: 12, nivel: 'Secundário · 2.º ciclo', regime: 'disc', disc: DISC_S2, fim: 'Exame'}
     ],
     avaliacao: 'Notas de 0 a 20, positiva a partir de 10 · pelo menos 2 ACS e 1 AT por trimestre · sem dispensa nas classes de exame · no Primário, a Educação Física é qualitativa e não entra na média · transição e admissão a exame calculadas sozinhas, como o SIGA já faz hoje.',
-    cambridge: {on: false}
+    cambridge: {on: false},
+    exames6: ['pt', 'mat'],                          // PCEP 2020; em 2024 houve também CN e CS (marcar em Avaliação)
+    bilingue: {on: false, lingua: 'Língua Moçambicana'},
+    ret: {ep: 1, esg1: 2, esg2: 1},                  // reprovações permitidas por ciclo (PCEP 2020 art. 28; DM 7/2019)
+    comp: {E: 0, MB: 1, B: 2, S: 10}                 // faltas injustificadas máximas para cada comportamento (PCEP 2020 art. 49)
   };
+  var EX6 = {pt: ['Português', /portugu[eê]s/i], mat: ['Matemática', /matem[aá]tica/i], cn: ['Ciências Naturais', /ci[eê]ncias\s+naturais/i], cs: ['Ciências Sociais', /ci[eê]ncias\s+sociais/i]};
   var CAMBRIDGE = [['Stage 1–6', 'Cambridge Primary', 'Professor da turma', 'Checkpoint no Stage 6 (0–50)'], ['Stage 7–9', 'Cambridge Lower Secondary', 'Professor por disciplina', 'Checkpoint no Stage 9 (0–50)'], ['Year 10–11', 'Cambridge Upper Secondary · IGCSE', 'Professor por disciplina', 'IGCSE A* a G'], ['Year 12–13', 'Cambridge Advanced · AS & A Level', 'Professor por disciplina', 'AS a–e · A Level A*–E']];
-  function regras(){ var r = ler('siga_turmas', 'regras_v1', null); if (!r || !r.classes) { r = clone(OFICIAIS); r.cambridge = (r && r.cambridge) || {on: false}; } r.cambridge = r.cambridge || {on: false}; if (!(r.limite > 0)) r.limite = 40; return r; }
+  function regras(){ var r0 = ler('siga_turmas', 'regras_v1', null), r = r0; if (!r || !r.classes) { r = clone(OFICIAIS); r.cambridge = (r0 && r0.cambridge) || {on: false}; } r.cambridge = r.cambridge || {on: false}; if (!(r.limite > 0)) r.limite = 40;
+    ['exames6', 'bilingue', 'ret', 'comp'].forEach(function(k){ if (r[k] === undefined) r[k] = clone(OFICIAIS[k]); });
+    // 2.1.36: a linha «4.ª – 5.ª» das regras da 2.1.34 tinha EVO na 4.ª; a EVO começa na 5.ª
+    for (var i = 0; i < r.classes.length; i++) { var x = r.classes[i]; if (x.de === 4 && x.ate === 5) { var a = clone(x), b = clone(x); a.ate = 4; a.disc = a.disc.filter(function(d){ return !/visual/i.test(d) || !/of[ií]cios/i.test(d); }); b.de = 5; r.classes.splice(i, 1, a, b); break; } }
+    return r; }
   W.sigaRegrasEducacao = regras;
+  function canonClasse(c){ c = String(c == null ? '' : c).trim(); var n = numClasse(c); return (n >= 1 && n <= 12 && /classe|ª|º|^\d{1,2}$/i.test(c)) ? n + '.ª Classe' : c; }
+
+  // ================================================================ dados do Notas e Boletins (uma só lista de turmas)
+  var NBK = 'notas_escola_v1';
+  function NBnovo(){ return {ano: new Date().getFullYear(), aprov: 10, formula: 'sne2018', escola: 'pub', coef: true, nacs: 2, director: '', turmas: [], notas: {}, faltas: {}, obs: {}, seq: 1}; }
+  function NB(){ var d = ler('notas', NBK, null); if (!d || typeof d !== 'object') d = NBnovo(); var b = NBnovo(); Object.keys(b).forEach(function(k){ if (d[k] === undefined) d[k] = b[k]; }); d.turmas = d.turmas || []; d.turmas.forEach(function(t){ t.discs = t.discs || []; t.ests = t.ests || []; }); return d; }
+  function gravarNB(d){ if (!gravar('notas', NBK, d)) return false; try { if (ev('typeof moduloAtual !== "undefined" ? moduloAtual : ""') === 'notas') ev('loadModule("notas")'); } catch (e) {} return true; }
+  W.sigaNotasDados = {ler: NB, gravar: gravarNB};
+  function nrm(x){ return norm(String(x == null ? '' : x)).replace(/\s+/g, ' '); }
+  function eu(nome){ var s = U.sess(), n = nrm(nome); return !!(s && n && (n === nrm(s.nome) || n === nrm(s.utilizador))); }
+  function eConta(nome){ var n = nrm(nome); return !!n && U.usuarios().some(function(u){ return u.ativo !== false && (n === nrm(u.nome) || n === nrm(u.utilizador)); }); }
+  function podeAprovarNB(d){ var s = U.sess(); if (!s || s.papel === 'admin') return true; var l = String((d && d.aprovadores) || '').split(',').map(nrm).filter(Boolean); return l.indexOf(nrm(s.nome)) >= 0 || l.indexOf(nrm(s.utilizador)) >= 0; }
+  function gestor(d){ if (U.admin()) return true; var me = U.usuarios().filter(function(u){ return eu(u.nome) || eu(u.utilizador); })[0]; if (me && /coordenacao|direc/i.test(me.funcao || '')) return true; return podeAprovarNB(d); }
+  function atribuida(t){ return eConta(t.prof) || (t.discs || []).some(function(x){ return eConta(x.prof); }); }
+  function monoT(t){ if (t.tipo === 'qual') return true; var rg = regraDe(t.classe), n = numClasse(t.classe); return rg ? rg.regime === 'mono' : (n >= 1 && n <= 6); }
+  var E = W.sigaEnsino = {
+    gestor: gestor, podeAprovar: podeAprovarNB, eu: eu,
+    atribuidas: function(d){ return (d.turmas || []).some(atribuida); },
+    turma: function(d, t){ return gestor(d) || !atribuida(t) || eu(t.prof) || (t.discs || []).some(function(x){ return eu(x.prof); }); },
+    disc: function(d, t, x){ if (gestor(d) || !atribuida(t) || eu(x.prof)) return true; if (eConta(x.prof)) return false; return eu(t.prof) && (monoT(t) || !(t.discs || []).some(function(z){ return eConta(z.prof); })); },
+    geral: function(d, t){ return gestor(d) || !atribuida(t) || eu(t.prof); },
+    editar: function(d){ return gestor(d) || !E.atribuidas(d); },
+    discsPadrao: function(classe){ var R = regras(), rg = regraDe(classe, R); if (!rg || !rg.disc || !rg.disc.length) return null; var l = rg.disc.slice(), n = numClasse(classe), b = R.bilingue || {};
+      if (b.on && n >= 1 && n <= 6) { var ln = String(b.lingua || '').trim() || 'Língua Moçambicana'; if (!l.some(function(x){ return nrm(x) === nrm(ln); })) l.splice(Math.min(1, l.length), 0, ln); }
+      return l; },
+    exame6: function(nome){ var R = regras(), l = R.exames6; if (!Array.isArray(l)) return null; return l.some(function(k){ return EX6[k] ? EX6[k][1].test(nome || '') : nrm(k) === nrm(nome); }); },
+    exames6Txt: function(){ var l = (regras().exames6 || []).map(function(k){ return EX6[k] ? EX6[k][0] : k; }); return l.length ? (l.length === 1 ? l[0] : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1]) : 'nenhuma disciplina'; },
+    comportamento: function(n){ var c = regras().comp || OFICIAIS.comp; return n <= c.E ? 'E' : n <= c.MB ? 'MB' : n <= c.B ? 'B' : n <= c.S ? 'S' : 'NS'; },
+    limiteRet: function(n){ var r = regras().ret || OFICIAIS.ret; return n >= 1 && n <= 6 ? +r.ep : n >= 7 && n <= 9 ? +r.esg1 : n >= 10 ? +r.esg2 : 0; },
+    professores: function(d){ var s = {}; U.usuarios().forEach(function(u){ if (u.ativo !== false && /professor|educador|coordenacao/.test(u.funcao || '')) s[u.nome || u.utilizador] = 1; }); ((d && d.turmas) || []).forEach(function(t){ if (t.prof) s[t.prof] = 1; (t.discs || []).forEach(function(x){ if (x.prof) s[x.prof] = 1; }); }); return Object.keys(s).filter(Boolean).sort(function(a, b){ return a.localeCompare(b, 'pt'); }); },
+    registo: function(e){ var l = alunosTodos(), k = e && e.rid != null ? String(e.rid) : ''; for (var i = 0; i < l.length; i++) if (k && String(l[i].id) === k) return l[i]; var n = nrm(e && e.nome); for (i = 0; i < l.length; i++) if (n && nrm(l[i].name) === n) return l[i]; return null; }
+  };
   function numClasse(c){ var m = /(\d{1,2})/.exec(String(c || '')); var n = m ? +m[1] : 0; return /ano|mes|mês/i.test(String(c || '')) && !/classe/i.test(String(c || '')) ? 0 : n; }
   function regraDe(c, R){ var n = numClasse(c); R = R || regras(); for (var i = 0; i < R.classes.length; i++) if (n >= R.classes[i].de && n <= R.classes[i].ate) return R.classes[i]; return null; }
   function rotClasse(x){ return x.de === x.ate ? x.de + '.ª' : x.de + '.ª – ' + x.ate + '.ª'; }
   function podeRegras(){ return U.admin() && !U.soLeitura(); }
 
   W.sigaAbrirRegras = function(){
-    var R = regras(), orig = JSON.stringify(R), j = W.sigaJanela('sgRegras', '⚙️ Regras da educação nacional', 'Vêm já com as regras oficiais. A escola pode mudar uma classe, e «Repor regras oficiais» volta ao original.', [['cl', '📚 Por classe'], ['av', '📝 Avaliação'], ['tu', '🏫 Turmas'], ['cu', '🎓 Currículo']]);
+    var R = regras(), NC = (function(){ var d = NB(); return {formula: d.formula || 'sne2018', escola: d.escola || 'pub', nacs: +d.nacs || 2, coef: d.coef !== false, aprov: d.aprov == null ? 10 : +d.aprov}; })(), orig = JSON.stringify([R, NC]), j = W.sigaJanela('sgRegras', '⚙️ Regras da educação nacional', 'Vêm já com as regras oficiais. A escola pode mudar uma classe, e «Repor regras oficiais» volta ao original.', [['cl', '📚 Por classe'], ['av', '📝 Avaliação'], ['tu', '🏫 Turmas'], ['cu', '🎓 Currículo']]);
     var ab = 'cl', ro = !podeRegras();
     j.cx.insertAdjacentHTML('beforeend', '<div class="rp"><span class="av"></span>' + (ro ? '' : '<button class="b" data-repor>↺ Repor regras oficiais</button><button class="b p" data-gr>💾 Guardar</button>') + '</div>');
-    j.el.__antesFechar = function(){ return JSON.stringify(R) === orig || confirm('Há alterações por guardar. Fechar sem guardar?'); };
+    j.el.__antesFechar = function(){ return JSON.stringify([R, NC]) === orig || confirm('Há alterações por guardar. Fechar sem guardar?'); };
+    function sl(k, ops, v){ return '<select data-nc="' + k + '"' + (ro ? ' disabled' : '') + '>' + ops.map(function(o){ return '<option value="' + o[0] + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>'; }
+    function nb(k, v, mn, mx){ return '<input type="number" min="' + mn + '" max="' + mx + '" data-nn="' + k + '" value="' + v + '" style="width:80px"' + (ro ? ' disabled' : '') + '>'; }
     function desenhar(){
       var h = ro ? '<div class="ro">Só o administrador pode mudar estas regras.</div>' : '';
-      if (ab === 'cl') h += '<div class="bl"><h3>Regras por classe</h3><p class="d">Regime de docência: na monodocência um(a) professor(a) dá todas as disciplinas da turma (pode haver excepções, por exemplo Educação Física). As disciplinas separam-se por vírgulas.</p><table><tr><th>Classe</th><th>Nível e ciclo</th><th>Regime de docência</th><th>Disciplinas</th><th>Fim do ano</th></tr>' +
+      if (ab === 'cl') h += '<div class="bl"><h3>Regras por classe</h3><p class="d">Regime de docência: na monodocência um(a) professor(a) dá todas as disciplinas da turma (pode haver excepções, por exemplo Educação Física). As disciplinas separam-se por vírgulas e são as que o Notas e Boletins põe numa turma nova («Disciplinas padrão»).</p>' +
+        '<p style="margin:8px 0"><label style="display:inline-flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" data-bil' + (R.bilingue && R.bilingue.on ? ' checked' : '') + (ro ? ' disabled' : '') + '> Ensino bilingue (1.ª a 6.ª classe): juntar a língua moçambicana às disciplinas</label> <input data-bill value="' + esc((R.bilingue && R.bilingue.lingua) || 'Língua Moçambicana') + '" placeholder="Ex.: Changana, Emakhuwa, Sena" style="min-width:220px"' + (ro || !(R.bilingue && R.bilingue.on) ? ' disabled' : '') + '></p><p class="d" style="margin:0 0 8px">O plano curricular do Ensino Primário (PCEP, 2020) prevê, na modalidade bilingue, uma língua moçambicana da 1.ª à 6.ª classe. Escreva o nome da língua que a escola ensina.</p><table><tr><th>Classe</th><th>Nível e ciclo</th><th>Regime de docência</th><th>Disciplinas</th><th>Fim do ano</th></tr>' +
         R.classes.map(function(x, i){ return '<tr><td><b>' + rotClasse(x) + '</b></td><td>' + esc(x.nivel) + '</td><td><select data-i="' + i + '" data-f="regime"' + (ro ? ' disabled' : '') + '><option value="mono"' + (x.regime === 'mono' ? ' selected' : '') + '>Monodocência</option><option value="disc"' + (x.regime === 'disc' ? ' selected' : '') + '>Professor por disciplina</option></select></td>' +
           '<td><textarea data-i="' + i + '" data-f="disc" rows="3" style="width:100%;min-width:300px"' + (ro ? ' disabled' : '') + '>' + esc(x.disc.join(', ')) + '</textarea></td><td><input data-i="' + i + '" data-f="fim" value="' + esc(x.fim) + '"' + (ro ? ' disabled' : '') + '></td></tr>'; }).join('') + '</table></div>';
-      if (ab === 'av') h += '<div class="bl"><h3>Avaliação (Regulamento Geral de Avaliação, DM n.º 7/2019)</h3><p class="d">Texto de referência para a escola. O lançamento de notas continua no módulo Notas e Boletins, como hoje.</p><textarea data-g="avaliacao" rows="5" style="width:100%"' + (ro ? ' disabled' : '') + '>' + esc(R.avaliacao) + '</textarea></div>';
+      if (ab === 'av') { var ex = R.exames6 || [], cp = R.comp || OFICIAIS.comp, rt = R.ret || OFICIAIS.ret;
+        h += '<div class="bl"><h3>Cálculo das notas</h3><p class="d">São as mesmas regras do separador ⚙️ Regras do Notas e Boletins: o que mudar aqui conta logo nas médias, nos exames e na situação final.</p><div class="gr">' +
+          '<label class="c">Média trimestral (MT)' + sl('formula', [['sne2018', 'SNE oficial (Lei 18/2018), automática por nível'], ['sne', 'Antiga: MT = (2 × MACS + AT) ÷ 3'], ['media', 'Média simples']], NC.formula) + '</label>' +
+          '<label class="c">Tipo de escola (nota final com exame)' + sl('escola', [['pub', 'Pública ou comunitária'], ['par', 'Privada com paralelismo pedagógico'], ['priv', 'Privada sem paralelismo pedagógico']], NC.escola) + '</label>' +
+          '<label class="c">ACS por trimestre' + sl('nacs', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], NC.nacs) + '</label>' +
+          '<label class="c">Primário: coeficiente de atitudes (0 a 2)' + sl('coef', [['1', 'Usar'], ['0', 'Não usar']], NC.coef ? '1' : '0') + '</label>' +
+          '<label class="c">Positiva a partir de (0–20)' + nb('aprov', NC.aprov, 0, 20) + '</label></div><p class="d" style="margin-top:8px">MACS = média das avaliações contínuas sistemáticas · AT = avaliação trimestral (antes chamada ACP). Primário: MT = (MACS + AT) ÷ 2 (PCEP 2020, Anexo 1). Secundário: MT = (2 × MACS + AT) ÷ 3 (DM n.º 7/2019).</p></div>' +
+          '<div class="bl"><h3>Exames da 6.ª classe</h3><p class="d">O PCEP de 2020 prevê exame de Português e Matemática. Em 2024 os exames da 6.ª foram também de Ciências Naturais e Ciências Sociais (jornal Notícias, 2024). Marque as disciplinas que o MEC anunciar para o ano lectivo.</p>' +
+          ['pt', 'mat', 'cn', 'cs'].map(function(k){ return '<label style="display:inline-flex;gap:6px;align-items:center;margin:4px 16px 4px 0;font-size:13px"><input type="checkbox" data-ex6="' + k + '"' + (ex.indexOf(k) >= 0 ? ' checked' : '') + (ro ? ' disabled' : '') + '> ' + EX6[k][0] + '</label>'; }).join('') + '<p class="d" style="margin-top:6px">Numa turma, o botão 📝 de cada disciplina continua a poder mudar isto só para essa turma.</p></div>' +
+          '<div class="bl"><h3>Comportamento pelas faltas injustificadas</h3><p class="d">Conta as faltas injustificadas do ano (lançadas em Notas e Boletins › Lançar › «Faltas e observações»). Valores do Ensino Primário (PCEP 2020, art. 49). O SIGA soma as faltas injustificadas dos três trimestres; se a escola contar por trimestre, ou para o Secundário (não encontrámos tabela oficial), confirme o critério e mude aqui.</p><table><tr><th>Comportamento</th><th>Até (faltas injustificadas)</th></tr>' +
+          [['E', 'Excelente'], ['MB', 'Muito Bom'], ['B', 'Bom'], ['S', 'Satisfatório']].map(function(c){ return '<tr><td><b>' + c[0] + '</b> · ' + c[1] + '</td><td>' + nb('comp.' + c[0], cp[c[0]], 0, 99) + '</td></tr>'; }).join('') + '<tr><td><b>NS</b> · Não Satisfatório</td><td>mais do que o limite de S</td></tr></table></div>' +
+          '<div class="bl"><h3>Limite de reprovações</h3><p class="d">Quantas vezes um aluno pode reprovar no mesmo ciclo. Primário: uma por ciclo (PCEP 2020, art. 28). Secundário: duas no 1.º ciclo e uma no 2.º (DM n.º 7/2019, feito para a estrutura antiga; confirme). Quando um aluno chega ao limite, o boletim e a pauta avisam.</p><div class="gr"><label class="c" style="max-width:200px">Primário, por ciclo' + nb('ret.ep', rt.ep, 0, 9) + '</label><label class="c" style="max-width:200px">Secundário, 1.º ciclo' + nb('ret.esg1', rt.esg1, 0, 9) + '</label><label class="c" style="max-width:200px">Secundário, 2.º ciclo' + nb('ret.esg2', rt.esg2, 0, 9) + '</label></div></div>' +
+          '<div class="bl"><h3>Notas da escola</h3><p class="d">Texto de referência, só para consulta.</p><textarea data-g="avaliacao" rows="4" style="width:100%"' + (ro ? ' disabled' : '') + '>' + esc(R.avaliacao) + '</textarea></div>'; }
       if (ab === 'tu') h += '<div class="bl"><h3>Turmas</h3><p class="d">Número máximo de alunos por turma, usado em «Formar turmas».</p><label class="c" style="max-width:220px">Limite por turma<input type="number" min="5" max="80" data-g="limite" value="' + R.limite + '"' + (ro ? ' disabled' : '') + '></label></div>';
       if (ab === 'cu') { var c = R.cambridge || {};
-        h += '<div class="bl"><p class="d" style="margin:0">Currículo oficial desta instituição</p><h3 style="font-size:20px;margin:4px 0">' + (c.on ? '🎓 Cambridge International' : '🇲🇿 Currículo nacional (MINEDH)') + '</h3>' +
+        h += '<div class="bl"><p class="d" style="margin:0">Currículo oficial desta instituição</p><h3 style="font-size:20px;margin:4px 0">' + (c.on ? '🎓 Cambridge International' : '🇲🇿 Currículo nacional (MEC)') + '</h3>' +
           (c.on ? '<p class="d">Activado por ' + esc(c.por || '') + ' a ' + esc(c.em || '') + '. As regras nacionais ficam guardadas para quando voltar.</p>' + (ro ? '' : '<button class="b" data-camb="0">↩ Voltar ao currículo nacional</button>')
             : '<p class="d">O sistema Cambridge está desligado. Só se liga se a escola seguir o currículo Cambridge.</p>' + (ro ? '' : '<button class="b g" data-camb="1">🎓 Activar sistema Cambridge</button>')) + '</div>';
         if (c.on) h += '<div class="bl"><h3>Estágios Cambridge</h3><table><tr><th>Anos</th><th>Estágio</th><th>Regime de docência</th><th>Avaliação externa</th></tr>' + CAMBRIDGE.map(function(x){ return '<tr><td><b>' + x[0] + '</b></td><td>' + x[1] + '</td><td>' + x[2] + '</td><td>' + x[3] + '</td></tr>'; }).join('') + '</table><p class="d" style="margin-top:8px">Notas internas em percentagem (0 a 100) com letra A* a E; 3 terms. ' + (W.sigaAbrirNotasCamb ? 'As notas Cambridge lançam-se em Professor › Notas Cambridge; os cortes das letras e as turmas de excepção estão em Configurações › Notas Cambridge. As notas nacionais (0 a 20) ficam como estão.' : 'Nesta versão de teste, o Cambridge fica registado e as turmas mostram-no; o lançamento de notas continua igual.') + '</p></div>'; }
@@ -64,43 +125,77 @@
     }
     j.el.addEventListener('click', function(e){
       var t = e.target.closest('[data-ab]'); if (t) { ab = t.getAttribute('data-ab'); [].forEach.call(j.el.querySelectorAll('.ab button'), function(b){ b.classList.toggle('on', b === t); }); desenhar(); return; }
-      if (e.target.closest('[data-repor]')) { if (!confirm('Repor as regras oficiais? As mudanças feitas pela escola nas classes, na avaliação e no limite por turma voltam ao original (o currículo Cambridge fica como está).')) return; var cb = R.cambridge; R = clone(OFICIAIS); R.cambridge = cb; desenhar(); aviso(j, 'Regras oficiais repostas. Carregue em Guardar.', '#8a5a00'); return; }
+      if (e.target.closest('[data-repor]')) { if (!confirm('Repor as regras oficiais? As mudanças feitas pela escola nas classes, na avaliação e no limite por turma voltam ao original (o currículo Cambridge fica como está).')) return; var cb = R.cambridge; R = clone(OFICIAIS); R.cambridge = cb; NC = {formula: 'sne2018', escola: NC.escola, nacs: 2, coef: true, aprov: 10}; desenhar(); aviso(j, 'Regras oficiais repostas. Carregue em Guardar.', '#8a5a00'); return; }
       var cm = e.target.closest('[data-camb]'); if (cm) { if (cm.getAttribute('data-camb') === '1') { if (!confirm('Activar o sistema Cambridge nesta instituição?\n\nAs regras nacionais ficam guardadas e pode voltar a elas quando quiser.')) return; R.cambridge = Object.assign({}, R.cambridge || {}, {on: true, em: hoje().split('-').reverse().join('/'), por: quem()}); } else { if (!confirm('Voltar ao currículo nacional? As notas Cambridge já lançadas ficam guardadas.')) return; R.cambridge = Object.assign({}, R.cambridge || {}, {on: false}); } desenhar(); aviso(j, 'Carregue em Guardar para ficar.', '#8a5a00'); return; }
-      if (e.target.closest('[data-gr]')) { if (gravar('siga_turmas', 'regras_v1', R)) { orig = JSON.stringify(R); aviso(j, '✔ Regras guardadas.'); } else aviso(j, 'Não foi possível guardar (modo só de consulta).', '#b3261e'); }
+      if (e.target.closest('[data-gr]')) { if (ro) return; var ok = gravar('siga_turmas', 'regras_v1', R);
+        if (ok) { var d = NB(), m = false; ['formula', 'escola', 'nacs', 'coef', 'aprov'].forEach(function(k){ var v = k === 'coef' ? (d.coef !== false) : d[k]; if (String(v) !== String(NC[k])) { d[k] = NC[k]; m = true; } }); if (m) ok = gravarNB(d); else { try { if (ev('typeof moduloAtual !== "undefined" ? moduloAtual : ""') === 'notas') ev('loadModule("notas")'); } catch (e2) {} } }
+        if (ok) { orig = JSON.stringify([R, NC]); aviso(j, '✔ Regras guardadas. Já contam no Notas e Boletins.'); } else aviso(j, 'Não foi possível guardar (modo só de consulta).', '#b3261e'); }
     });
     j.el.addEventListener('change', function(e){ var x = e.target, i = x.getAttribute('data-i'), f = x.getAttribute('data-f'), g = x.getAttribute('data-g');
       if (i != null && f) { var c = R.classes[+i]; if (f === 'disc') c.disc = x.value.split(',').map(function(s){ return s.trim(); }).filter(Boolean); else c[f] = x.value; }
-      if (g === 'limite') R.limite = Math.max(5, Math.min(80, +x.value || 40)); else if (g) R[g] = x.value; });
+      if (g === 'limite') R.limite = Math.max(5, Math.min(80, +x.value || 40)); else if (g) R[g] = x.value;
+      var k = x.getAttribute('data-nc'); if (k) { NC[k] = k === 'nacs' ? +x.value : k === 'coef' ? x.value === '1' : x.value; }
+      k = x.getAttribute('data-nn'); if (k) { var v = Math.max(+x.min, Math.min(+x.max, +x.value || 0)); if (k === 'aprov') NC.aprov = v; else { var pp = k.split('.'); R[pp[0]] = R[pp[0]] || {}; R[pp[0]][pp[1]] = v; } }
+      k = x.getAttribute('data-ex6'); if (k) { R.exames6 = (R.exames6 || []).filter(function(z){ return z !== k; }); if (x.checked) R.exames6.push(k); R.exames6.sort(function(a, b){ return ['pt', 'mat', 'cn', 'cs'].indexOf(a) - ['pt', 'mat', 'cn', 'cs'].indexOf(b); }); }
+      if (x.hasAttribute('data-bil')) { R.bilingue = R.bilingue || {}; R.bilingue.on = x.checked; desenhar(); }
+      if (x.hasAttribute('data-bill')) { R.bilingue = R.bilingue || {}; R.bilingue.lingua = x.value.trim() || 'Língua Moçambicana'; } });
     desenhar();
   };
 
   // ================================================================ turmas e disciplinas
-  function T(){ var o = ler('siga_turmas', 'turmas_v1', null) || {}; o.turmas = o.turmas || []; return o; }
+  // 2.1.36: a vista desta janela é feita a partir das turmas do Notas e Boletins e grava-se lá (gravarTurmas)
+  function vid(e){ return e.rid != null && e.rid !== '' ? e.rid : 'n:' + e.id; }
+  function T(){ var d = NB(); return {turmas: d.turmas.map(function(t){ return {id: t.id, classe: t.classe, letra: t.letra || '', unidade: t.unid || '', prof: t.prof || '', director: t.prof || '', turno: t.turno || 'Manhã', sala: t.sala || '', tipo: t.tipo || 'num',
+    alunos: t.ests.map(vid), disc: t.discs.map(function(x){ return {id: x.id, d: x.nome, prof: x.prof || '', tempos: x.tempos || ''}; })}; })}; }
+  function pseudo(){ var m = {}; NB().turmas.forEach(function(t){ t.ests.forEach(function(e){ if (e.rid == null || e.rid === '') m['n:' + e.id] = {id: 'n:' + e.id, name: e.nome, sexo: e.sexo || ''}; }); }); return m; }
+  function estNovo(r, a){ return {id: nid(), nome: r.name || String(a), rid: a, enc: r.encarregado || '', tel: String(r.phone || '').replace(/\D/g, '')}; }
+  function gravarTurmas(O){
+    var d = NB(), velhas = {}, ests = {}, porRid = {}, R = regras(), PR = {};
+    d.turmas.forEach(function(t){ velhas[t.id] = t; t.ests.forEach(function(e){ ests[e.id] = e; if (e.rid != null && e.rid !== '') (porRid[String(e.rid)] = porRid[String(e.rid)] || []).push({t: t.id, e: e}); }); });
+    alunosTodos().forEach(function(r){ PR[String(r.id)] = r; });
+    d.turmas = O.turmas.map(function(v){
+      var t = velhas[v.id] ? JSON.parse(JSON.stringify(velhas[v.id])) : {id: v.id, tipo: /pr[eé]-?escolar|inicia/i.test(v.classe) ? 'qual' : 'num', discs: [], ests: []};
+      var rg = regraDe(v.classe, R), mono = rg ? rg.regime === 'mono' : t.tipo === 'qual' || (numClasse(v.classe) >= 1 && numClasse(v.classe) <= 6), dv = {};
+      t.classe = v.classe; t.letra = v.letra || ''; t.unid = unidNome(v.unidade) || t.unid || ''; t.prof = (mono ? v.prof : v.director) || '';
+      ['turno', 'sala'].forEach(function(k){ if (v[k]) t[k] = v[k]; else delete t[k]; });
+      (t.discs || []).forEach(function(x){ dv[x.id] = x; });
+      t.discs = v.disc.map(function(x){ var o = x.id && dv[x.id] ? dv[x.id] : {id: x.id || nid()}; o.nome = x.d; if (x.prof) o.prof = x.prof; else delete o.prof; if (x.tempos) o.tempos = x.tempos; else delete o.tempos; return o; });
+      t.ests = v.alunos.map(function(a){ var k = String(a); if (k.indexOf('n:') === 0) return ests[k.slice(2)] || null;
+        var c = porRid[k] || [], m = c.filter(function(z){ return z.t === v.id; })[0] || c[0]; return m ? m.e : estNovo(PR[k] || {}, a); }).filter(Boolean);
+      var vistos = {}; t.ests = t.ests.filter(function(e){ if (vistos[e.id]) return false; vistos[e.id] = 1; return true; });
+      t.ests.sort(function(a, b){ return String(a.nome).localeCompare(String(b.nome), 'pt'); });
+      return t; });
+    return gravarNB(d);
+  }
   function pag(){ try { return W.sigaContaLerPag ? W.sigaContaLerPag() : null; } catch (e) { return null; } }
-  function alunos(){ return ((pag() || {}).records || []).filter(function(r){ return r && r.name && !/Saiu|Transferid/.test(r.status || ''); }); }
+  function alunosTodos(){ return ((pag() || {}).records || []).filter(function(r){ return r && r.name; }); }
+  function alunos(){ return alunosTodos().filter(function(r){ return !/Saiu|Transferid/.test(r.status || ''); }); }
   function unidNome(s){ var o = pag() || {}, m = /^Escola (\d+)$/.exec(s || ''); return m && o.schoolNames && o.schoolNames[+m[1] - 1] ? o.schoolNames[+m[1] - 1] : (s || ''); }
-  function classes(){ var s = {}; alunos().forEach(function(r){ if (r.classe && String(r.classe).trim()) s[String(r.classe).trim()] = 1; }); T().turmas.forEach(function(t){ s[t.classe] = 1; });
+  function classes(){ var s = {}; alunos().forEach(function(r){ if (r.classe && String(r.classe).trim()) s[canonClasse(r.classe)] = 1; }); NB().turmas.forEach(function(t){ if (t.tipo !== 'qual' || t.classe) s[t.classe] = 1; });
     return Object.keys(s).sort(function(a, b){ var na = numClasse(a), nb = numClasse(b); return (na && nb) ? na - nb : (na ? 1 : nb ? -1 : a.localeCompare(b, 'pt', {numeric: true})); }); }
   function digitos(t){ var d = String(t || '').replace(/\D/g, ''); return d.length > 9 ? d.slice(-9) : d; }
-  function professores(o){ var s = {}; U.usuarios().forEach(function(u){ if (u.ativo !== false && /professor|educador|coordenacao/.test(u.funcao || '')) s[u.nome || u.utilizador] = 1; }); (o || T()).turmas.forEach(function(t){ if (t.prof) s[t.prof] = 1; (t.disc || []).forEach(function(d){ if (d.prof) s[d.prof] = 1; }); }); return Object.keys(s).filter(Boolean).sort(function(a, b){ return a.localeCompare(b, 'pt'); }); }
-  function podeTurmas(){ return !U.soLeitura() && (U.admin() || U.pode('notas') || U.pode('diario')); }
-  function novaTurma(classe, letra, unidade){ var rg = regraDe(classe); return {id: nid(), classe: classe, letra: letra, unidade: unidade || '', prof: '', director: '', turno: 'Manhã', alunos: [], disc: (rg ? rg.disc : []).map(function(d){ return {d: d, prof: '', tempos: ''}; })}; }
+  function professores(o){ var s = {}; E.professores(NB()).concat(professoresV(o)).forEach(function(x){ s[x] = 1; }); return Object.keys(s).sort(function(a, b){ return a.localeCompare(b, 'pt'); }); }
+  function professoresV(o){ var s = {}; U.usuarios().forEach(function(u){ if (u.ativo !== false && /professor|educador|coordenacao/.test(u.funcao || '')) s[u.nome || u.utilizador] = 1; }); (o || T()).turmas.forEach(function(t){ if (t.prof) s[t.prof] = 1; (t.disc || []).forEach(function(d){ if (d.prof) s[d.prof] = 1; }); }); return Object.keys(s).filter(Boolean).sort(function(a, b){ return a.localeCompare(b, 'pt'); }); }
+  function podeTurmas(){ return !U.soLeitura() && (U.admin() || U.pode('notas') || U.pode('diario')) && E.editar(NB()); }
+  function novaTurma(classe, letra, unidade){ var rg = regraDe(classe); return {id: nid(), classe: classe, letra: letra, unidade: unidade || '', prof: '', director: '', turno: 'Manhã', alunos: [], disc: (E.discsPadrao(classe) || (rg ? rg.disc : [])).map(function(d){ return {d: d, prof: '', tempos: ''}; })}; }
   function nomeT(t){ return t.classe + ' ' + t.letra; }
   var LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
   W.sigaAbrirTurmas = function(){
-    var O = T(), R = regras(), orig = JSON.stringify(O), ro = !podeTurmas(), cl = null, tu = null, sub = 'al', ab = 'tu', prop = null;
-    var j = W.sigaJanela('sgTurmas', '🏫 Turmas e disciplinas', 'Ano lectivo ' + (W.sigaAnoLectivo ? W.sigaAnoLectivo() : '') + (R.cambridge && R.cambridge.on ? ' · currículo Cambridge' : ' · currículo nacional') + '. Regras em Configurações › Regras da educação nacional.', [['tu', '🏫 Turmas'], ['di', '📚 Disciplinas'], ['pr', '🧑‍🏫 Professores']]);
+    var O = T(), R = regras(), orig = JSON.stringify(O), ro = !podeTurmas(), cl = null, tu = null, sub = 'al', ab = 'tu', prop = null, ND = NB(), NBT = {};
+    ND.turmas.forEach(function(t){ NBT[t.id] = t; });
+    function vis(t){ return !ro || !NBT[t.id] || E.turma(ND, NBT[t.id]); }
+    var j = W.sigaJanela('sgTurmas', '🏫 Turmas e disciplinas', 'Ano lectivo ' + (W.sigaAnoLectivo ? W.sigaAnoLectivo() : '') + (R.cambridge && R.cambridge.on ? ' · currículo Cambridge' : ' · currículo nacional') + '. São as mesmas turmas do Notas e Boletins. Regras em Configurações › Regras da educação nacional.', [['tu', '🏫 Turmas'], ['di', '📚 Disciplinas'], ['pr', '🧑‍🏫 Professores']]);
     j.cx.insertAdjacentHTML('beforeend', '<div class="rp"><span class="av"></span>' + (ro ? '' : '<button class="b p" data-gr>💾 Guardar</button>') + '</div>');
     j.el.__antesFechar = function(){ return JSON.stringify(O) === orig || confirm('Há alterações por guardar. Fechar sem guardar?'); };
-    var AL = alunos(), PORID = {}; AL.forEach(function(r){ PORID[r.id] = r; });
-    function daClasse(c){ return AL.filter(function(r){ return String(r.classe || '').trim() === c; }); }
-    function turmasDe(c){ return O.turmas.filter(function(t){ return t.classe === c; }).sort(function(a, b){ return a.letra.localeCompare(b.letra); }); }
+    var AL = alunos(), PORID = {}, PS = pseudo(); AL.forEach(function(r){ PORID[r.id] = r; }); Object.keys(PS).forEach(function(k){ PORID[k] = PS[k]; });
+    function daClasse(c){ return AL.filter(function(r){ return canonClasse(r.classe) === c; }); }
+    function turmasDe(c){ return O.turmas.filter(function(t){ return t.classe === c && vis(t); }).sort(function(a, b){ return a.letra.localeCompare(b.letra); }); }
     function semTurma(c){ var em = {}; turmasDe(c).forEach(function(t){ t.alunos.forEach(function(id){ em[id] = 1; }); }); return daClasse(c).filter(function(r){ return !em[r.id]; }); }
     function dl(){ return '<datalist id="sgProfs">' + professores(O).map(function(p){ return '<option value="' + esc(p) + '">'; }).join('') + '</datalist>'; }
     function barra(n, lim){ var p = Math.min(100, Math.round(100 * n / (lim || 40))); return '<div style="height:7px;border-radius:4px;background:#e3e8ef;margin:8px 0"><div style="height:7px;border-radius:4px;width:' + p + '%;background:' + (p >= 100 ? '#c0392b' : '#1e9e5a') + '"></div></div>'; }
     function desenhar(){
-      var h = (ro ? '<div class="ro">Só para ver: precisa do módulo Notas (ou Diário) ou de ser administrador para mudar turmas.</div>' : '') + dl();
+      var h = (ro ? '<div class="ro">Só para ver: as turmas e os professores são escolhidos pela Direcção ou Coordenação (ou por quem tem o módulo Notas, enquanto nenhum professor estiver atribuído).</div>' : '') + dl();
       var cls = classes();
       if (ab === 'tu') {
         if (!cl && cls.length) cl = cls[0];
@@ -155,7 +250,9 @@
     function confirmar(){
       var p = prop, velhas = turmasDe(p.classe), novas = [];
       p.ts.forEach(function(x){ var t = velhas.filter(function(v){ return v.letra === x.letra; })[0] || novaTurma(p.classe, x.letra); t.alunos = x.al.map(function(r){ return r.id; }); novas.push(t); });
-      O.turmas = O.turmas.filter(function(t){ return t.classe !== p.classe; }).concat(novas); prop = null; aviso(j, 'Turmas formadas. Carregue em Guardar para ficarem.', '#8a5a00');
+      var pos = {}; novas.forEach(function(t){ t.alunos.forEach(function(a){ pos[String(a)] = 1; }); });
+      var resto = velhas.filter(function(v){ return novas.indexOf(v) < 0; }); resto.forEach(function(v){ v.alunos = v.alunos.filter(function(a){ return !pos[String(a)]; }); });   // 2.1.36: turmas a mais ficam (podem ter notas)
+      O.turmas = O.turmas.filter(function(t){ return t.classe !== p.classe; }).concat(novas, resto); prop = null; aviso(j, 'Turmas formadas. Carregue em Guardar para ficarem.', '#8a5a00');
     }
     function turma(){ return O.turmas.filter(function(x){ return x.id === tu; })[0]; }
     j.el.addEventListener('click', function(e){
@@ -164,7 +261,7 @@
       x = e.target.closest('[data-abrir]'); if (x) { tu = x.getAttribute('data-abrir'); sub = 'al'; desenhar(); return; }
       if (e.target.closest('[data-volta]')) { e.preventDefault(); tu = null; desenhar(); return; }
       x = e.target.closest('[data-sub]'); if (x) { sub = x.getAttribute('data-sub'); desenhar(); return; }
-      if (e.target.closest('[data-gr]')) { if (gravar('siga_turmas', 'turmas_v1', O)) { orig = JSON.stringify(O); aviso(j, '✔ Turmas guardadas.'); } else aviso(j, 'Não foi possível guardar (modo só de consulta).', '#b3261e'); return; }
+      if (e.target.closest('[data-gr]')) { if (!ro && gravarTurmas(O)) { O = T(); orig = JSON.stringify(O); ND = NB(); NBT = {}; ND.turmas.forEach(function(t){ NBT[t.id] = t; }); PS = pseudo(); Object.keys(PS).forEach(function(k){ PORID[k] = PS[k]; }); aviso(j, '✔ Turmas guardadas no Notas e Boletins.'); desenhar(); } else aviso(j, 'Não foi possível guardar (modo só de consulta).', '#b3261e'); return; }
       if (ro) return;
       if (e.target.closest('[data-nova]')) { var ls = turmasDe(cl).map(function(t){ return t.letra; }), L = LETRAS.split('').filter(function(l){ return ls.indexOf(l) < 0; })[0] || String(ls.length + 1); var t0 = novaTurma(cl, L); O.turmas.push(t0); tu = t0.id; sub = 'da'; desenhar(); return; }
       if (e.target.closest('[data-formar]')) { prop = propor(cl); if (!prop) { alert('Não há alunos com a classe «' + cl + '» nas fichas.'); } tu = null; desenhar(); return; }
@@ -174,7 +271,7 @@
       var t = turma(); if (!t) return;
       x = e.target.closest('[data-tira]'); if (x) { t.disc.splice(+x.getAttribute('data-tira'), 1); desenhar(); return; }
       if (e.target.closest('[data-acrd]')) { var inp = j.el.querySelector('[data-novad]'), v = inp && inp.value.trim(); if (v) { t.disc.push({d: v, prof: '', tempos: ''}); desenhar(); } return; }
-      if (e.target.closest('[data-apagar]')) { if (confirm('Apagar a turma ' + nomeT(t) + '? Os alunos ficam sem turma (nenhum aluno é apagado).')) { O.turmas = O.turmas.filter(function(z){ return z !== t; }); tu = null; desenhar(); } return; }
+      if (e.target.closest('[data-apagar]')) { var nn = ND.notas && ND.notas[t.id]; if (nn && Object.keys(nn).length) { alert('A turma ' + nomeT(t) + ' já tem notas lançadas. Para não as perder, apague-a no Notas e Boletins (separador Turmas), que pede confirmação e apaga as notas com ela.'); return; } if (confirm('Apagar a turma ' + nomeT(t) + '? Os alunos ficam sem turma (nenhum aluno é apagado).')) { O.turmas = O.turmas.filter(function(z){ return z !== t; }); tu = null; desenhar(); } return; }
     });
     j.el.addEventListener('change', function(e){ var x = e.target, t = turma(); if (!t || ro) return;
       if (x.hasAttribute('data-t')) { t[x.getAttribute('data-t')] = x.value.trim(); if (x.getAttribute('data-t') === 'letra') desenhar(); return; }
@@ -184,6 +281,40 @@
     });
     desenhar();
   };
+
+  // ================================================================ 2.1.36: passar as turmas da 2.1.34/2.1.35 para o Notas e Boletins (uma vez)
+  function migrar(){
+    var l = U.LD(); if (!l || U.soLeitura()) return;
+    var st = l.siga_turmas && l.siga_turmas.keys; if (st && st.migrado_236) return;
+    var ot = ler('siga_turmas', 'turmas_v1', null), cn = ler('siga_cambridge', 'notas_v1', null), cc = ler('siga_cambridge', 'config_v1', null);
+    var tem = (ot && ot.turmas && ot.turmas.length) || (cn && cn.t && Object.keys(cn.t).length) || cc;
+    if (!tem) return;   // nada da 2.1.34/2.1.35: não escreve nada
+    var d = NB(), R = regras(), camOn = !!(R.cambridge && R.cambridge.on), exc = (cc && cc.excecoes) || [], idm = {}, PR = {}, n = 0;
+    alunosTodos().forEach(function(r){ PR[String(r.id)] = r; });
+    function est(t, a){ var k = String(a), e = t.ests.filter(function(x){ return String(x.rid) === k; })[0]; if (e) return e; var r = PR[k]; if (!r) return null; var nm = nrm(r.name);
+      e = t.ests.filter(function(x){ return (x.rid == null || x.rid === '') && nrm(x.nome) === nm; })[0]; if (e) { e.rid = r.id; return e; } e = estNovo(r, r.id); t.ests.push(e); return e; }
+    function disc(t, nome, prof){ var k = nrm(nome), x = t.discs.filter(function(z){ return nrm(z.nome) === k; })[0]; if (!x) { x = {id: nid(), nome: nome}; t.discs.push(x); } if (prof && !x.prof) x.prof = prof; return x; }
+    function no(o, ks){ ks.forEach(function(k){ o = o[k] = o[k] || {}; }); return o; }
+    ((ot && ot.turmas) || []).forEach(function(o){ var c = canonClasse(o.classe), L = nrm(o.letra);
+      var t = d.turmas.filter(function(z){ return canonClasse(z.classe) === c && nrm(z.letra) === L; })[0];
+      if (!t) { t = {id: o.id, classe: c, letra: o.letra || '', unid: unidNome(o.unidade) || '', tipo: camOn && exc.indexOf(o.id) < 0 ? 'cam' : (/pr[eé]-?escolar|inicia/i.test(c) ? 'qual' : 'num'), prof: '', discs: [], ests: []}; d.turmas.push(t); n++; }
+      if (!t.prof) t.prof = o.prof || o.director || '';
+      if (o.turno && !t.turno) t.turno = o.turno; if (o.sala && !t.sala) t.sala = o.sala;
+      (o.disc || []).forEach(function(x){ var dd = disc(t, x.d, x.prof); if (x.tempos && !dd.tempos) dd.tempos = x.tempos; });
+      (o.alunos || []).forEach(function(a){ est(t, a); });
+      t.ests.sort(function(a, b){ return String(a.nome).localeCompare(String(b.nome), 'pt'); });
+      idm[o.id] = t; });
+    if (cn && cn.t) Object.keys(cn.t).forEach(function(tid){ var t = idm[tid]; if (!t) return; var byD = cn.t[tid];
+      Object.keys(byD).forEach(function(dn){ var dd = disc(t, dn); Object.keys(byD[dn]).forEach(function(term){ var cel = byD[dn][term] || {};
+        Object.keys(cel).forEach(function(a){ var e = est(t, isNaN(+a) ? a : +a), v = cel[a] || {}; if (!e) return;
+          if (v.cw !== undefined || v.tt !== undefined) { var r = no(d.notas, [t.id, dd.id, term, e.id]); if (v.cw !== undefined && r.a1 === undefined) r.a1 = v.cw; if (v.tt !== undefined && r.acp === undefined) r.acp = v.tt; }
+          if (v.ck !== undefined && v.ck !== '') { var c1 = no(d, ['ckp', t.id, dd.id]); if (c1[e.id] === undefined) c1[e.id] = v.ck; }
+          if (v.of) { var c2 = no(d, ['camOf', t.id, dd.id]); if (c2[e.id] === undefined) c2[e.id] = v.of; } }); }); }); });
+    if (cc) { if (d.camPeso == null && cc.pesoCW != null) d.camPeso = cc.pesoCW; if (!d.camLim && cc.letras) d.camLim = cc.letras.map(function(x){ return x[1]; }).join(','); if (!d.ckBandas && cc.bandas) d.ckBandas = cc.bandas; if (!d.ckClasses && cc.checkpoint) d.ckClasses = cc.checkpoint; }
+    if (gravarNB(d)) { l.siga_turmas = l.siga_turmas || {}; l.siga_turmas.keys = l.siga_turmas.keys || {}; l.siga_turmas.keys.migrado_236 = new Date().toISOString().slice(0, 16) + ' · ' + n + ' turma(s) novas'; marcar(); }
+  }
+  W.__sigaMigrar236 = migrar;   // usado nos testes
+  setInterval(function(){ try { migrar(); } catch (e) {} }, 3000);
 
   // ================================================================ avaliação de desempenho (RH)
   var CRIT_DEF = {

@@ -33,6 +33,21 @@
 - Pacote de produção 2.1.35 dos clientes (`pronto-a-assinar/computador/SIGA-pacote-2.1.35.asar`):
   abre no Electron, menus novos e todos os scripts novos carregados, Cambridge desligado, sem faixa de teste, versão 2.1.35.
 
+- 2.1.36 (simulador do computador, com dados de teste: 6.ª A já existente no Notas com notas, 9.ª A e 6.ª A da 2.1.34,
+  notas Cambridge da 2.1.35, contas Ana (professora), Beto (professor), Carla (coordenação) e Zé (sem turmas)):
+  passagem para o Notas: turmas juntas por classe e letra, alunos ligados à ficha pelo nome, notas antigas iguais byte a byte,
+  notas Cambridge em ACS/AT, Checkpoint, peso 40 e cortes A*–G; chaves antigas ficam.
+  Ana vê na 6.ª A Português, Matemática e C. Naturais (não a Ed. Física, que é do Beto) e na 9.ª A só Matemática; Beto vê a
+  Ed. Física da 6.ª e Português + faltas da 9.ª (director de turma); Carla vê tudo e pode mudar turmas; Zé não vê nada.
+  Professores sem botões Nova turma/Formar nem separador Regras. Escola antiga sem professores com conta (prof. «Prof. Ana (sem
+  conta)»): todos vêem tudo, nada é escrito nos dados, MT (2×12,5+11)/3 = 12,0 como antes.
+  Exame 6.ª Português 11 com MF 13 → NF 12; 2.ª chamada guardada à parte e usada só sem 1.ª chamada; injustificadas 1+1 → B;
+  reprovações guardadas; livro de termos, declaração e ficha-cadastro gerados; Regras › Avaliação muda o tipo de escola no Notas
+  e os exames da 6.ª (CN marcada → texto «Português, Matemática e Ciências Naturais»); Turmas e disciplinas grava no Notas sem
+  mexer nas notas; Notas Cambridge: 90/80 → 84 A no Notas e na janela, 55/65 guardado como ACS 55 e AT 65 → 61,0 C.
+  Telemóvel: o módulo Notas e Boletins do APK é igual, letra a letra, ao do computador; janelas Regras e Turmas abertas no simulador.
+  Pacote de produção 2.1.36 dos clientes: abre, versão 2.1.36, módulo Notas igual ao de teste.
+
 ## NÃO testado
 - Windows real (instalação, actualização pelo canal, impressão) e telemóvel real (instalação por cima da 2.1.29,
   SMS do M-Pesa, câmara, actualização automática).
@@ -42,7 +57,9 @@
 - Tradução EN/ES das janelas novas: só os títulos e os textos principais; o resto fica em português.
 - Licenças «só creche» / «só escola» reais: testado pela lógica dos módulos visíveis, não com uma licença verdadeira.
 - Com muitos dados reais de um cliente (velocidade com milhares de alunos).
-- Notas Cambridge só testadas como administrador; o filtro «cada professor vê só as suas turmas» não foi testado com outra conta.
+- Contas de professor simuladas (sessão posta à mão no simulador), não com entrada por senha.
+- O módulo Notas e Boletins não abre no simulador do telemóvel (abre no telemóvel real); foi comparado com o do computador.
+- O modelo oficial do livro de termos, da declaração/certificado e da ficha-cadastro não foi visto: são modelos do SIGA.
 - Os nomes das disciplinas no report card em inglês são os da turma (ex.: «Matemática»); a escola pode escrevê-los em inglês na turma.
 
 A Ceci quer testar ela própria cada versão no computador e no telemóvel antes de publicar.
