@@ -6,18 +6,19 @@ from mods import spans
 from defs import P, PAG_MIGRA, DIVIDA, CONTAB_PAG_RE, CONTAB_PAG_NEW, INICIO
 from v32 import P32, INSC
 from v33 import ROUP33, AREAS33, TEL33, PERFIS33
-NIVEL = int(os.environ.get('SIGA_NIVEL', '34'))
+NIVEL = int(os.environ.get('SIGA_NIVEL', '35'))
 EXTRA_JS = []   # (ficheiro, nível mínimo)
 EXTRA_JS.append(('siga-precos.js', 32))
 EXTRA_JS.append(('siga-menus.js', 33))
 EXTRA_JS.append(('siga-turmas.js', 34))
+EXTRA_JS.append(('siga-cambridge.js', 35))
 def extras(): return [(f, open(_B + '/src/' + f, encoding='utf8').read()) for f, n in EXTRA_JS if NIVEL >= n]
 TELEMOVEL = ("  function finMes(){ var f = chaveJ('financas', 'escolinha_financas_v1', []) || [], m = iso(new Date()).slice(0, 7), e = 0, s = 0;", "  function finMes(){ var f = chaveJ('financas', 'escolinha_financas_v1', []) || [], m = iso(new Date()).slice(0, 7), e = 0, s = 0; try { if (window.sigaFinEfectivo && Array.isArray(f)) f = window.sigaFinEfectivo(f); } catch (__e) {}")
 ENGINE = open(_B + '/src/siga-conta.js', encoding='utf8').read()
 ASPECTO = open(_B + '/src/siga-aspecto.js', encoding='utf8').read()
 # 2.1.31 (aspecto): feriados nacionais marcados na agenda; seis janelas do sistema passam a ser traduzidas
 ASP_IT = ("function it(x){ return '<div class=\"rp-ag\"><div class=\"d\">", "function it(x){ return '<div class=\"rp-ag' + (/Feriado nacional/.test(String(x.info || '')) ? ' mzf' : '') + '\"><div class=\"d\">", 2)
-ASP_DIC = ('var DIC = {"Recuperação por e-mail"', 'var DIC = {' + open(_B + '/src/dic_aspecto.txt', encoding='utf8').read() + ''.join(', ' + open(_B + '/src/' + f, encoding='utf8').read().strip() for f, n in [('dic_menus.txt', 33), ('dic_turmas.txt', 34)] if NIVEL >= n) + ', "Recuperação por e-mail"', 1)
+ASP_DIC = ('var DIC = {"Recuperação por e-mail"', 'var DIC = {' + open(_B + '/src/dic_aspecto.txt', encoding='utf8').read() + ''.join(', ' + open(_B + '/src/' + f, encoding='utf8').read().strip() for f, n in [('dic_menus.txt', 33), ('dic_turmas.txt', 34), ('dic_camb.txt', 35)] if NIVEL >= n) + ', "Recuperação por e-mail"', 1)
 ASP_ZONAS = ("#sigaRecAviso,#autoStatus';", "#sigaRecAviso,#autoStatus,#usrOverlay,#cfgOverlay,#redeOverlay,#parOverlay,#licOverlay,#senhaOverlay';", 1)
 ASP_TEL = [
   ("'<div class=\"tl-ola\">' + ola + (s && s.nome ? ', ' + esc(s.nome.split(' ')[0]) : '') + '</div>'",

@@ -14,7 +14,7 @@ MENUS_OLD = (
 MENUS_NEW = (
     "  var MENUS = [   /* 2.1.33: Ensino dividido em Professor e Educador; Contabilidade dentro de Finanças */\n"
     "    ['Secretaria', ['alunos', 'inscricao', 'familias', 'chamadas', 'secretaria', 'cartoes', 'saidas', '-', 'saude', 'alimentacao', 'aniversarios']],\n"
-    "    ['Professor', ['notas', 'provas', 'horarios', 'turmas', '-', 'biblioteca', 'formacao', 'chamadas']],\n"
+    "    ['Professor', ['notas', 'notascamb', 'provas', 'horarios', 'turmas', '-', 'biblioteca', 'formacao', 'chamadas']],\n"
     "    ['Educador', ['diario', 'chamadas', '-', 'saude', 'alimentacao']],\n"
     "    ['Finanças', ['pagamentos', 'cobrancas', 'recibos_esc', '-', 'financas', 'contabilidade', 'doadores', 'padrinhos']],\n"
     "    ['RH', ['fichas_vol', 'rh', 'ponto', 'recibo_vol', 'capacitacao', 'avaliacao']],\n"

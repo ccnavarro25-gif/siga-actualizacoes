@@ -1,4 +1,4 @@
-# SIGA — alterações da 2.1.30 à 2.1.34
+# SIGA — alterações da 2.1.30 à 2.1.35
 
 Todas estas versões foram feitas por cima da **2.1.29 publicada** (computador, demonstração, telemóvel e Dono).
 Cada versão inclui a anterior. Nenhuma foi publicada aos clientes.
@@ -58,10 +58,23 @@ Regra seguida em todas: **os pagamentos já registados não se apagam nem mudam 
 - Dados novos guardados à parte: `liveData.siga_turmas` (turmas_v1, regras_v1) e `liveData.siga_avaliacao` (avaliacao_v1).
   Não muda alunos, pagamentos nem notas.
 
+## 2.1.35 — notas Cambridge
+- Só com o Cambridge activado (Configurações › Regras da educação nacional › Currículo); sem Cambridge nada muda.
+- Professor › **Notas Cambridge**: Lançar notas por turma, disciplina e term (Classwork % e Term test %;
+  o Term % e a letra A*–G/U calculam-se sozinhos), coluna **Checkpoint 0–50 com banda** no Term 3 dos Stages 6 e 9,
+  «Resultado oficial» nos Years 11 e 13, **Pauta do term** e **Report cards** com os 3 terms, nota final, letra e
+  Checkpoint, em **inglês ou português**, para um aluno ou a turma toda.
+- Cada professor(a) só vê as turmas e disciplinas que lhe foram dadas em Turmas e disciplinas (o administrador vê todas).
+- Configurações › **Notas Cambridge (cortes e excepções)**: peso do classwork e do term test, cortes das letras,
+  bandas do Checkpoint e **turmas de excepção** (continuam no currículo nacional).
+- O módulo Notas e Boletins (notas nacionais de 0 a 20) não foi mexido. Desligar o Cambridge não apaga as notas Cambridge.
+- Dados em `liveData.siga_cambridge` (config_v1, notas_v1).
+
 ## Notas curtas sugeridas para os versao*.json (campo «notas»)
 - Preços por classe, multas, descontos e outros valores (uniforme, material) em Configurações
 - M-Pesa: o SIGA mostra o que o valor paga e a pessoa confirma
 - Menus novos: Painel, Secretaria, Professor, Educador, Finanças, RH, Comunicação, Direção, Configurações
 - Função de cada utilizador e página que abre ao entrar; Famílias (encarregados e irmãos)
 - Turmas e disciplinas, regras da educação nacional e avaliação de desempenho
+- Notas Cambridge (só para escolas com o currículo Cambridge activado)
 - Tema Ardósia, protecção da vista e idioma de cada pessoa; pagamentos parciais e adiantados mais claros

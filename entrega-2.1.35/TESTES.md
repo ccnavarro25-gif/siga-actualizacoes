@@ -24,8 +24,14 @@
   regras: mudar regime, guardar, repor oficiais; Cambridge activar/guardar; avaliação: nota final 3.9 «Muito bom»
   com os pesos, guardar, relatório; critérios: recusa pesos ≠ 100%, guarda com 100%;
   no telemóvel os cartões aparecem em Professor, RH e Configurações e abrem as janelas.
-- Pacote de produção 2.1.34 dos clientes (este pacote, `pronto-a-assinar/computador/SIGA-pacote-2.1.34.asar`):
-  abre no Electron, menus novos e todos os scripts novos carregados, sem faixa de teste, versão 2.1.34.
+- 2.1.35: com o Cambridge desligado, os menus Professor e Configurações ficam iguais à 2.1.34 e não aparece nada
+  de Cambridge; activado, aparecem «Notas Cambridge» (Professor) e a configuração (Configurações).
+  Com os valores da imagem aprovada (92/88, 81/77, 74/70, 63/58, 55/61, 47/52 e Checkpoint 46, 37, 29, 22, 18, 12)
+  deu 90 A*, 79 B, 72 B, 61 C, 58 D, 50 D e Outstanding, High, Good, Good, Aspiring, Aspiring — igual à imagem.
+  Guardar, Term 1 sem coluna Checkpoint, pauta do term, report card em inglês e em português (final = média dos terms),
+  turma marcada como excepção deixa de aparecer; no telemóvel o cartão aparece em Professor só com o Cambridge ligado.
+- Pacote de produção 2.1.35 dos clientes (`pronto-a-assinar/computador/SIGA-pacote-2.1.35.asar`):
+  abre no Electron, menus novos e todos os scripts novos carregados, Cambridge desligado, sem faixa de teste, versão 2.1.35.
 
 ## NÃO testado
 - Windows real (instalação, actualização pelo canal, impressão) e telemóvel real (instalação por cima da 2.1.29,
@@ -36,5 +42,7 @@
 - Tradução EN/ES das janelas novas: só os títulos e os textos principais; o resto fica em português.
 - Licenças «só creche» / «só escola» reais: testado pela lógica dos módulos visíveis, não com uma licença verdadeira.
 - Com muitos dados reais de um cliente (velocidade com milhares de alunos).
+- Notas Cambridge só testadas como administrador; o filtro «cada professor vê só as suas turmas» não foi testado com outra conta.
+- Os nomes das disciplinas no report card em inglês são os da turma (ex.: «Matemática»); a escola pode escrevê-los em inglês na turma.
 
 A Ceci quer testar ela própria cada versão no computador e no telemóvel antes de publicar.
