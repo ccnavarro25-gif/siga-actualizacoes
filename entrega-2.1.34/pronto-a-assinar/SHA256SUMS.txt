@@ -1,0 +1,5 @@
+9bc081bdf903a1c850e002667499d9d0e103271c7e355109c48ee063caaa8431  computador/SIGA-Demonstracao-pacote-2.1.34.asar
+2d19f66e6118b45e82ccd1f911e544950a9d63c7f5ea75073b4f83e95efeb336  computador/SIGA-pacote-2.1.34.asar
+9b1f74d81fe5ae2d3419622d01c587bc4c25b6f623705d23bc785eaf67074f0a  telemovel/mz.ccm.siga-2.1.34-SEM-ASSINATURA.apk
+0d7fd8e972f0f294f255db96a48292218c79bd6971745022173e1f164f23022c  telemovel/mz.ccm.siga-semsms-2.1.34-SEM-ASSINATURA.apk
+b3946273a7eb5eef1d67799421beb8baaabf1569d7b8f221944aee0e51f93ef6  telemovel/mz.ccm.siga.dono-1.9.33-SEM-ASSINATURA.apk

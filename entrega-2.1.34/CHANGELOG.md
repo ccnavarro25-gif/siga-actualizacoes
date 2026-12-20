@@ -1,0 +1,67 @@
+# SIGA — alterações da 2.1.30 à 2.1.34
+
+Todas estas versões foram feitas por cima da **2.1.29 publicada** (computador, demonstração, telemóvel e Dono).
+Cada versão inclui a anterior. Nenhuma foi publicada aos clientes.
+Regra seguida em todas: **os pagamentos já registados não se apagam nem mudam de valor**; o resto do SIGA fica como estava.
+
+## 2.1.30 — pagamentos e Finanças
+- Pagamento parcial aparece a amarelo (antes ficava a verde como se estivesse pago).
+- Pagamento adiantado aparece a azul e não leva multa.
+- Um valor maior que a mensalidade pode repartir-se por vários meses; o que sobra fica como crédito.
+- O preço de cada mensalidade fica guardado no pagamento (mudar o preço depois não muda os pagamentos antigos).
+- Os pagamentos entram sozinhos nas Finanças e na Contabilidade (com conta de adiantamentos) e o SIGA evita contar duas vezes.
+- Lançar e aprovar pagamentos: só quem tem a autorização «💰 Lançar e aprovar pagamentos» (na ficha do utilizador).
+  O que outras pessoas lançam fica «por aprovar» até alguém autorizado aprovar.
+
+## 2.1.31 — aspecto e idioma por pessoa
+- Tema **Ardósia** (3.º tom, ao lado de Azul e Claro), também dentro dos módulos.
+- **Protecção da vista** (filtro mais quente) e **brilho do SIGA**, guardados por pessoa.
+- Logo a encher o quadro, com o ano lectivo por cima; perfil com a foto à direita; no telemóvel, saudação em três linhas.
+- Feriados nacionais com as cores da bandeira na Agenda (computador) e no calendário (telemóvel).
+- **Idioma por pessoa**: ficha do utilizador › «🌐 Idioma do SIGA para esta pessoa»; o ecrã de entrada fica no idioma do aparelho.
+  Seis janelas do sistema passam a ser traduzidas (Utilizadores, Configuração, Vários computadores, Partilha, Licença, Senha).
+
+## 2.1.32 — preços por classe, multas, descontos e M-Pesa
+- Nova página **Preços, multas e descontos** (Ferramentas; na 2.1.33 passa para Configurações): por unidade,
+  valor geral, mensalidade e matrícula por classe, multa (dia, percentagem, escalões), descontos e
+  «+ Adicionar valor» (uniforme, material…: igual ou por classe; uma vez, todos os meses, por ano ou em prestações).
+- Pagamentos › Unidades passa a só mostrar os preços.
+- A mensalidade de cada aluno usa o preço da classe dele, se existir.
+- **M-Pesa** (Cobranças › Registar pagamento recebido): o SIGA mostra «O que este valor paga» (mensalidade + outros valores
+  da classe) e a pessoa confirma; se o valor não bater certo, oferece parte da mensalidade, adiantamento ou outro valor.
+  Respeita a aprovação de pagamentos da 2.1.30.
+- Inscrição: a matrícula aparece preenchida conforme a unidade e a classe.
+
+## 2.1.33 — menus novos e autorizações por função
+- Menu de cima: **Painel, Secretaria, Professor, Educador, Finanças, RH, Comunicação, Direção, Configurações**.
+  Ensino divide-se em Professor e Educador; Contabilidade passa para dentro de Finanças;
+  Configurações junta Ferramentas, Ficheiro e Ajuda.
+- Menus por licença: sem módulos de escola não aparece Professor; sem Diário não aparece Educador.
+- Secretaria › **Famílias (encarregados e irmãos)**: junta os alunos pelo telefone do encarregado (só mostra).
+- Telemóvel: barra de baixo Início, Secretaria, Professor, Educador, Finanças, Mais; «Ferramentas» passa a «Configurações».
+- Ficha do utilizador: **Função** (marca os módulos; o administrador pode dar extras) e **Ao entrar abre em**.
+  As funções são os «Perfis rápidos» que já existiam; a **Secretaria passa a incluir a Inscrição**.
+  A lista de utilizadores mostra a função; o cabeçalho mostra a função se a pessoa não tiver cargo escrito.
+
+## 2.1.34 — turmas, regras da educação nacional e avaliação de desempenho
+- Professor › **Turmas e disciplinas**: turmas por classe, «Formar turmas» semiautomático (pelo limite por turma,
+  irmãos juntos, raparigas e rapazes equilibrados; nada fica criado até confirmar), nova turma à mão,
+  alunos por turma (mudar, juntar), disciplinas e professores, dados da turma, separadores Disciplinas e Professores.
+  1.ª–6.ª: professor(a) da turma com excepção por disciplina; 7.ª–12.ª: professor por disciplina e tempos por semana.
+- Configurações › **Regras da educação nacional**: regras oficiais por defeito (regime por classe, disciplinas,
+  fim do ano, avaliação, limite por turma), editáveis, com «Repor regras oficiais».
+- **Cambridge desligado por defeito**, com «Activar sistema Cambridge» e «Voltar ao currículo nacional».
+  Nesta versão fica registado e mostra os estágios; o lançamento de notas não muda.
+- RH › **Avaliação de desempenho**: critérios com peso, nota de 1 a 5, nota final calculada, pontos fortes,
+  a melhorar, metas, «tomou conhecimento», imprimir, relatório por pessoa e por critério.
+- Configurações › **Critérios da avaliação de desempenho**: por grupo de funções, pesos com soma 100%.
+- Dados novos guardados à parte: `liveData.siga_turmas` (turmas_v1, regras_v1) e `liveData.siga_avaliacao` (avaliacao_v1).
+  Não muda alunos, pagamentos nem notas.
+
+## Notas curtas sugeridas para os versao*.json (campo «notas»)
+- Preços por classe, multas, descontos e outros valores (uniforme, material) em Configurações
+- M-Pesa: o SIGA mostra o que o valor paga e a pessoa confirma
+- Menus novos: Painel, Secretaria, Professor, Educador, Finanças, RH, Comunicação, Direção, Configurações
+- Função de cada utilizador e página que abre ao entrar; Famílias (encarregados e irmãos)
+- Turmas e disciplinas, regras da educação nacional e avaliação de desempenho
+- Tema Ardósia, protecção da vista e idioma de cada pessoa; pagamentos parciais e adiantados mais claros

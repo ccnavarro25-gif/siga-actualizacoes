@@ -1,0 +1,20 @@
+// uso: node exe.mjs entrada.exe saida.exe icone.ico "Nome" versao
+import fs from 'fs';
+const R = await import('/tmp/wc/node_modules/resedit/dist/index.js').catch(() => import('/tmp/wc/node_modules/resedit/dist/index.mjs'));
+const ResEdit = R.default || R;
+const [, , ent, sai, ico, nome, ver] = process.argv;
+const exe = ResEdit.NtExecutable.from(fs.readFileSync(ent));
+const res = ResEdit.NtExecutableResource.from(exe);
+const icf = ResEdit.Data.IconFile.from(fs.readFileSync(ico));
+const grupos = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
+const id = grupos.length ? grupos[0].id : 1, lang = grupos.length ? grupos[0].lang : 1033;
+ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, id, lang, icf.icons.map(i => i.data));
+const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0];
+const v = ver.split('.').map(Number); while (v.length < 4) v.push(0);
+vi.setFileVersion(...v); vi.setProductVersion(...v);
+const L = {lang: 1033, codepage: 1200};
+vi.setStringValues(L, {ProductName: nome, FileDescription: nome, CompanyName: 'CCM Soluções Administrativas', OriginalFilename: nome + '.exe', InternalName: nome, LegalCopyright: 'CCM Soluções Administrativas', FileVersion: ver, ProductVersion: ver});
+vi.outputToResourceEntries(res.entries);
+res.outputResource(exe);
+fs.writeFileSync(sai, Buffer.from(exe.generate()));
+console.log('ok', sai);
