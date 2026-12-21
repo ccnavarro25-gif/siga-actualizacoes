@@ -1,4 +1,4 @@
-# SIGA — alterações da 2.1.30 à 2.1.36
+# SIGA — alterações da 2.1.30 à 2.1.37
 
 Todas estas versões foram feitas por cima da **2.1.29 publicada** (computador, demonstração, telemóvel e Dono).
 Cada versão inclui a anterior. Nenhuma foi publicada aos clientes.
@@ -79,6 +79,24 @@ Regra seguida em todas: **os pagamentos já registados não se apagam nem mudam 
 - Notas Cambridge (só para escolas com o currículo Cambridge activado)
 - Tema Ardósia, protecção da vista e idioma de cada pessoa; pagamentos parciais e adiantados mais claros
 
+## 2.1.37 — salários (folha do RH, Finanças e Contabilidade)
+Pedido da Ceci depois da revisão das Finanças («Sim, corrige os salários»). Só os salários; ISPC, IVA e fecho do mês ficam para depois.
+- **Registar a folha em Finanças** (RH › Folha de salários): sai das Finanças só o **líquido** de cada pessoa (como antes),
+  com a marca `rh37` e a folha guardada em `rh_v1.fol[mês].reg37` (data, conta, linhas com líquido, IRPS, INSS 3%, INSS 4%, descontos).
+  O **IRPS** e o **INSS** deixam de sair no dia da folha: ficam «a entregar». A janela de confirmação mostra os três valores e os prazos.
+  Registar a mesma folha outra vez substitui os salários lançados antes (não duplica).
+- **Impostos e INSS** (RH): novo quadro **IRPS retido** por mês, prazo dia 20 do mês seguinte, «Marcar pago» e aviso de prazo.
+  Com a folha registada pela forma nova, «Marcar pago» do INSS ou do IRPS lança a saída em Finanças (data de hoje, conta da folha);
+  «desfazer» retira-a. Folhas registadas antes: «Marcar pago» funciona como antes (não lança nada).
+- **Contabilidade**: novas contas 4.4.1 IRPS retido a entregar, 4.4.2 INSS a entregar, 4.5.1 Remunerações a pagar ao pessoal,
+  4.5.2 Descontos ao pessoal, 6.2.3 Encargos sobre remunerações (INSS) e 4.4.9 / 4.5.9 (o que estava directamente em 4.4 ou 4.5 passa
+  para lá, para os totais continuarem certos). Cada folha nova gera, por unidade: bruto em 6.2.1 contra 4.5.1 (líquido), 4.4.1 (IRPS),
+  4.4.2 (INSS 3%) e 4.5.2 (descontos), e INSS 4% em 6.2.3 contra 4.4.2. Os pagamentos em Finanças marcados `rh37` saldam essas contas.
+  Nova origem «Folha de salários (RH)» no Resumo.
+- **Folhas antigas** ficam como estavam (líquido em 6.2.1); só a categoria «INSS» ganha conta: 6.2.3 em vez de 6.3.9
+  (a menos que a escola já tenha escolhido outra em Plano de contas › Ligações). Uma saída «IRPS» à mão vai para 6.2.1.
+- Telemóvel e Dono: os mesmos módulos rh e contabilidade (iguais letra a letra aos do computador).
+
 ## 2.1.36 — ensino: tudo no Notas e Boletins, cada professor com o seu
 Pedido da Ceci depois da revisão do ensino («Corrige tudo»). Uma escola que não use as opções novas fica a calcular e a mostrar tudo como antes.
 - **Uma só lista de turmas**: Professor › Turmas e disciplinas e as Notas Cambridge passam a usar as turmas e as notas do
@@ -106,6 +124,7 @@ Pedido da Ceci depois da revisão do ensino («Corrige tudo»). Uma escola que n
 - Cambridge no Notas: peso do classwork (`camPeso`) e letras até G só quando a escola as define; sem isso, igual a antes.
 
 ### Nota curta para o versao*.json
+«2.1.37: salários com IRPS e INSS a entregar (pagos quando se marca «Pago»), e gastos com pessoal pelo bruto na Contabilidade.»
 «2.1.36: turmas, regras e notas Cambridge num só sítio (Notas e Boletins); cada professor vê só as suas turmas; exames da 6.ª,
 comportamento, 2.ª chamada, livro de termos, declarações e ficha-cadastro.»
 

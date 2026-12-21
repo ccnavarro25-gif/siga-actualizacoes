@@ -1,0 +1,143 @@
+=== 1. Folha de Novembro registada pela forma ANTIGA (SIGA 2.1.36)
+2026-11-28 Salário 19700 
+2026-11-28 Salário 14550 
+2026-11-28 Salário 27600 
+2026-11-28 INSS 4550 
+=== Contabilidade 2.1.36, Novembro (antes da correcção)
+Rendimentos e ganhos | 
+7.2 Prestações de serviços | 150 000,00
+7.2.1 Mensalidades | 150 000,00
+Total dos rendimentos | 150 000,00
+Gastos e perdas | 
+6.2 Gastos com o pessoal | 61 850,00
+6.2.1 Salários e remunerações | 61 850,00
+6.3 Fornecimentos e serviços de terceiros | 4550,00
+6.3.9 Outros fornecimentos e serviços | 4550,00
+Total dos gastos | 66 400,00
+RESULTADO LÍQUIDO DO PERÍODO | 83 600,00 MT
+=== Contabilidade 2.1.37, Novembro (mesmos dados antigos)
+Rendimentos e ganhos | 
+7.2 Prestações de serviços | 150 000,00
+7.2.1 Mensalidades | 150 000,00
+Total dos rendimentos | 150 000,00
+Gastos e perdas | 
+6.2 Gastos com o pessoal | 66 400,00
+6.2.1 Salários e remunerações | 61 850,00
+6.2.3 Encargos sobre remunerações (INSS) | 4550,00
+Total dos gastos | 66 400,00
+RESULTADO LÍQUIDO DO PERÍODO | 83 600,00 MT
+Verificação: ✔ Débitos = Créditos (216 900,00 MT)✔ Balanço equilibrado: Activo = Capital próprio + Passivo✔ Todas as categorias têm conta
+=== 2. Folha de Dezembro registada pela forma NOVA (SIGA 2.1.37)
+2026-12-20 Salário 19700 rh37=2026-12 Unidade Central
+2026-12-20 Salário 14550 rh37=2026-12 Unidade Central
+2026-12-20 Salário 27600 rh37=2026-12 Unidade Jardim
+Impostos e INSS — IRPS: MêsPessoasIRPS retidoEntregar atéJaneiro provisório24700 MT20/02/2026 Marcar pagoFevereiro provisório24700 MT20/03/2026 Marcar pagoMarço provisório24700 MT20/04/2026 Marcar pagoAbril provisório24700 MT20/05/2026 Marcar pagoMaio provisório24700 MT20/06/2026 Marcar pagoJunho provisório24700 MT20/07/2026 Marcar pagoJulho provisório24700 MT20/08/2026 Marcar pagoAgosto provisório24700 MT20/09/2026 Marcar pagoSetembro provisório24700 MT20/10/2026 Marcar pagoOutubro provisório24700 MT20/11/2026 Marcar pagoNovembro provisório24700 MT20/12/2026 é hojeMarcar pagoDezembro24700 MT20/01/2027 Marcar pagoTotal do ano56 400 MT
+INSS: MêsPessoasTrabalhadores (3%)Instituição (4%)Total a pagarPagar atéJaneiro provisório31950 MT2600 MT4550 MT10/02/2026 🖨️ Folha 📊 Excel Marcar pagoFevereiro provisório31950 MT2600 MT4550 MT10/03/2026 🖨️ Folha 📊 Excel Marcar pagoMarço provisório31950 MT2600 MT4550 MT10/04/2026 🖨️ Folha 📊 Excel Marcar pagoAbril provisório31950 MT2600 MT4550 MT10/05/2026 🖨️ Folha 📊 Excel Marcar pagoMaio provisório31950 MT2600 MT4550 MT10/06/2026 🖨️ Folha 📊 Excel Marcar pagoJunho provisório31950 MT2600 MT4550 MT10/07/2026 🖨️ Folha 📊 Excel Marcar pagoJulho provisório31950 MT2600 MT4550 MT10/08/2026 🖨️ Folha 📊 Excel Marcar pagoAgosto provisório31950 MT2600 MT4550 MT10/09/2026 🖨️ Folha 📊 Excel Marcar pagoSetembro provisório31950 MT2600 MT4550 MT10/10/2026 🖨️ Folha 📊 Excel Marcar pagoOutubro provisório31950 MT2600 MT4550 MT10/11/2026 🖨️ Folha 📊 Excel Marcar pagoNovembro provisório31950 MT2600 MT4550 MT10/12/2026 🖨️ Folha 📊 Excel Marcar pagoDezembro provisório31950 MT2600 MT4550 MT10/01/2027 🖨️ Folha 📊 Excel Marcar pagoTotal do ano54 600 MT
+=== Contabilidade Dezembro, antes de pagar IRPS e INSS
+Rendimentos e ganhos | 
+7.2 Prestações de serviços | 150 000,00
+7.2.1 Mensalidades | 150 000,00
+Total dos rendimentos | 150 000,00
+Gastos e perdas | 
+6.2 Gastos com o pessoal | 71 100,00
+6.2.1 Salários e remunerações | 68 500,00
+6.2.3 Encargos sobre remunerações (INSS) | 2600,00
+Total dos gastos | 71 100,00
+RESULTADO LÍQUIDO DO PERÍODO | 78 900,00 MT
+1 Meios monetários | 300 000,00 | 128 250,00 | 171 750,00 | 
+1.1 Caixa | 300 000,00 | 128 250,00 | 171 750,00 | 
+4.4 Estado | — | 9750,00 |  | 9750,00
+4.4.1 IRPS retido a entregar | — | 4700,00 |  | 4700,00
+4.4.2 INSS a entregar (trabalhadores e instituição) | — | 4550,00 |  | 4550,00
+4.4.9 Estado — outros | — | 500,00 |  | 500,00
+4.5 Outros devedores e credores | 61 850,00 | 61 850,00 |  | 
+4.5.1 Remunerações a pagar ao pessoal | 61 850,00 | 61 850,00 |  | 
+6.2 Gastos com o pessoal | 137 500,00 | — | 137 500,00 | 
+6.2.1 Salários e remunerações | 130 350,00 | — | 130 350,00 | 
+6.2.3 Encargos sobre remunerações (INSS) | 7150,00 | — | 7150,00 | 
+Totais | 499 850,00 | 499 850,00 | 309 750,00 | 309 750,00
+Verificação: ✔ Débitos = Créditos (499 850,00 MT)✔ Balanço equilibrado: Activo = Capital próprio + Passivo✔ Todas as categorias têm conta
+Origem: OrigemLançamentosValor (MT)Finanças4211 850,00Pagamentos de Alunos0—Folha de salários (RH)871 100,00Lançamentos manuais0—Receitas dos alunos contadas a partir de: Finanças.
+=== 3. Registar a folha de Dezembro outra vez (não pode duplicar)
+salários de Dezembro em Finanças: 3
+=== 4. Marcar INSS e IRPS de Dezembro como pagos
+2026-12-20 INSS 4550 conta=Caixa · Folha Dezembro de 2026 · trabalhadores 1950 MT + instituição 2600 MT
+2026-12-20 IRPS 4700 conta=Caixa · Folha Dezembro de 2026 · retido nos salários
+1 Meios monetários | 300 000,00 | 137 500,00 | 162 500,00 | 
+1.1 Caixa | 300 000,00 | 137 500,00 | 162 500,00 | 
+4.4 Estado | 9250,00 | 9750,00 |  | 500,00
+4.4.1 IRPS retido a entregar | 4700,00 | 4700,00 |  | 
+4.4.2 INSS a entregar (trabalhadores e instituição) | 4550,00 | 4550,00 |  | 
+4.4.9 Estado — outros | — | 500,00 |  | 500,00
+4.5 Outros devedores e credores | 61 850,00 | 61 850,00 |  | 
+4.5.1 Remunerações a pagar ao pessoal | 61 850,00 | 61 850,00 |  | 
+6.2 Gastos com o pessoal | 137 500,00 | — | 137 500,00 | 
+6.2.1 Salários e remunerações | 130 350,00 | — | 130 350,00 | 
+6.2.3 Encargos sobre remunerações (INSS) | 7150,00 | — | 7150,00 | 
+Totais | 509 100,00 | 509 100,00 | 300 500,00 | 300 500,00
+Verificação: ✔ Débitos = Créditos (509 100,00 MT)✔ Balanço equilibrado: Activo = Capital próprio + Passivo✔ Todas as categorias têm conta
+=== 5. Desfazer o pagamento do IRPS
+IRPS em Finanças: 0 | tabela: MêsPessoasIRPS retidoEntregar atéJaneiro provisório24700 MT20/02/2026 Marcar pagoFevereiro provisório24700 MT20/03/2026 Marcar pagoMarço provisório24700 MT20/04/2026 Marcar pagoAbril provisório24700 MT20/05/2026 Marcar pagoMaio provisório24700 MT20/06/2026 Marcar pagoJunho provisório24700 MT20/07/2026 Marcar pagoJulho provisório24700 MT20/08/2026 Marcar pagoAgosto provisório24700 MT20/09/2026 Marcar pagoSetembro provisório24700 MT20/10/2026 Marcar pagoOutubro provisório24700 MT20/11/2026 Marcar pagoNovembro provisório24700 MT20/12/2026 é hojeMarcar pagoDezembro24700 MT20/01/2027 Marcar pagoTotal do ano56 400 MT
+=== 6. Marcar pago o INSS de Novembro (folha antiga): não deve lançar nada em Finanças
+lançamentos antes/depois: 11 11
+=== 7. Ano inteiro: Diário das folhas e balancete
+1 | 01/10/2026 | Imposto antigo lançado à mão na conta 4.4✍️ lançamento manual | 6.8 Outros gastos e perdas | 4.4.9 Estado — outros | 500,00
+3 | 28/11/2026 | Salário · Folha Novembro de 2026🔒 vem de Finanças · Unidade Central | 6.2.1 Salários e remunerações | 1.1 Caixa | 19 700,00
+4 | 28/11/2026 | Salário · Folha Novembro de 2026🔒 vem de Finanças · Unidade Central | 6.2.1 Salários e remunerações | 1.1 Caixa | 14 550,00
+5 | 28/11/2026 | Salário · Folha Novembro de 2026🔒 vem de Finanças · Unidade Jardim | 6.2.1 Salários e remunerações | 1.1 Caixa | 27 600,00
+6 | 28/11/2026 | INSS · Folha Novembro de 2026🔒 vem de Finanças | 6.2.3 Encargos sobre remunerações (INSS) | 1.1 Caixa | 4550,00
+8 | 20/12/2026 | Salário · Folha Dezembro de 2026 · líquido🔒 vem de Finanças · Unidade Central | 4.5.1 Remunerações a pagar ao pessoal | 1.1 Caixa | 19 700,00
+9 | 20/12/2026 | Salário · Folha Dezembro de 2026 · líquido🔒 vem de Finanças · Unidade Central | 4.5.1 Remunerações a pagar ao pessoal | 1.1 Caixa | 14 550,00
+10 | 20/12/2026 | Salário · Folha Dezembro de 2026 · líquido🔒 vem de Finanças · Unidade Jardim | 4.5.1 Remunerações a pagar ao pessoal | 1.1 Caixa | 27 600,00
+11 | 20/12/2026 | INSS · Folha Dezembro de 2026 · trabalhadores 1950 MT + instituição 2600 MT🔒 vem de Finanças | 4.4.2 INSS a entregar (trabalhadores e instituição) | 1.1 Caixa | 4550,00
+12 | 20/12/2026 | IRPS · Folha Dezembro de 2026 · retido nos salários🔒 vem de Finanças | 4.4.1 IRPS retido a entregar | 1.1 Caixa | 4700,00
+13 | 20/12/2026 | Folha de salários de Dezembro de 2026 · salários líquidos🔒 vem de RH · Unidade Central | 6.2.1 Salários e remunerações | 4.5.1 Remunerações a pagar ao pessoal | 34 250,00
+14 | 20/12/2026 | Folha de salários de Dezembro de 2026 · IRPS retido🔒 vem de RH · Unidade Central | 6.2.1 Salários e remunerações | 4.4.1 IRPS retido a entregar | 1200,00
+15 | 20/12/2026 | Folha de salários de Dezembro de 2026 · INSS dos trabalhadores🔒 vem de RH · Unidade Central | 6.2.1 Salários e remunerações | 4.4.2 INSS a entregar (trabalhadores e instituição) | 1050,00
+16 | 20/12/2026 | Folha de salários de Dezembro de 2026 · INSS da instituição🔒 vem de RH · Unidade Central | 6.2.3 Encargos sobre remunerações (INSS) | 4.4.2 INSS a entregar (trabalhadores e instituição) | 1400,00
+17 | 20/12/2026 | Folha de salários de Dezembro de 2026 · salários líquidos🔒 vem de RH · Unidade Jardim | 6.2.1 Salários e remunerações | 4.5.1 Remunerações a pagar ao pessoal | 27 600,00
+18 | 20/12/2026 | Folha de salários de Dezembro de 2026 · IRPS retido🔒 vem de RH · Unidade Jardim | 6.2.1 Salários e remunerações | 4.4.1 IRPS retido a entregar | 3500,00
+19 | 20/12/2026 | Folha de salários de Dezembro de 2026 · INSS dos trabalhadores🔒 vem de RH · Unidade Jardim | 6.2.1 Salários e remunerações | 4.4.2 INSS a entregar (trabalhadores e instituição) | 900,00
+20 | 20/12/2026 | Folha de salários de Dezembro de 2026 · INSS da instituição🔒 vem de RH · Unidade Jardim | 6.2.3 Encargos sobre remunerações (INSS) | 4.4.2 INSS a entregar (trabalhadores e instituição) | 1200,00
+Conta | Débito | Crédito | Saldo devedor | Saldo credor
+1 Meios monetários | 300 000,00 | 137 500,00 | 162 500,00 | 
+1.1 Caixa | 300 000,00 | 137 500,00 | 162 500,00 | 
+4 Contas a receber e a pagar | 71 100,00 | 71 600,00 |  | 500,00
+4.4 Estado | 9250,00 | 9750,00 |  | 500,00
+4.4.1 IRPS retido a entregar | 4700,00 | 4700,00 |  | 
+4.4.2 INSS a entregar (trabalhadores e instituição) | 4550,00 | 4550,00 |  | 
+4.4.9 Estado — outros | — | 500,00 |  | 500,00
+4.5 Outros devedores e credores | 61 850,00 | 61 850,00 |  | 
+4.5.1 Remunerações a pagar ao pessoal | 61 850,00 | 61 850,00 |  | 
+6 Gastos e perdas | 138 000,00 | — | 138 000,00 | 
+6.2 Gastos com o pessoal | 137 500,00 | — | 137 500,00 | 
+6.2.1 Salários e remunerações | 130 350,00 | — | 130 350,00 | 
+6.2.3 Encargos sobre remunerações (INSS) | 7150,00 | — | 7150,00 | 
+6.8 Outros gastos e perdas | 500,00 | — | 500,00 | 
+7 Rendimentos e ganhos | — | 300 000,00 |  | 300 000,00
+7.2 Prestações de serviços | — | 300 000,00 |  | 300 000,00
+7.2.1 Mensalidades | — | 300 000,00 |  | 300 000,00
+Totais | 509 100,00 | 509 100,00 | 300 500,00 | 300 500,00
+Nota: ✔ Débitos = Créditos. Os gastos e rendimentos de anos anteriores aparecem em 5.9 Resultados transitados.
+Verificação: ✔ Débitos = Créditos (509 100,00 MT)✔ Balanço equilibrado: Activo = Capital próprio + Passivo✔ Todas as categorias têm conta
+=== 8. Auditoria Financeira (Dezembro)
+{
+ "al": [
+  "✔ Nenhum problema encontrado neste período."
+ ],
+ "conf": [
+  "Salário61 850 MT87%",
+  "Folha de salários (RH)—",
+  "Folha por fechar no RH (Dezembro) — provisório61 850 MT",
+  "Saídas de salários em Finanças61 850 MT"
+ ]
+}
+Histórico: [
+ "financas: Salários de Novembro de 2026 registados a partir do RH (3 pessoas)",
+ "financas: Salários de Dezembro de 2026 registados a partir do RH (3 pessoas; IRPS 4700 MT e INSS 4550 MT a entregar)",
+ "financas: Salários de Dezembro de 2026 registados a partir do RH (3 pessoas; IRPS 4700 MT e INSS 4550 MT a entregar)",
+ "financas: INSS de Dezembro de 2026 pago: 4550 MT lançado em Finanças",
+ "financas: IRPS de Dezembro de 2026 pago: 4700 MT lançado em Finanças",
+ "financas: IRPS de Dezembro de 2026: pagamento desfeito, saída retirada de Finanças",
+ "financas: IRPS de Dezembro de 2026 pago: 4700 MT lançado em Finanças"
+]

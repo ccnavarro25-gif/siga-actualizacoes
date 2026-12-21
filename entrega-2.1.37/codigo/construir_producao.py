@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SIGA 2.1.36 — construir os pacotes de PRODUÇÃO a partir dos pacotes 2.1.29 publicados.
+"""SIGA 2.1.37 — construir os pacotes de PRODUÇÃO a partir dos pacotes 2.1.29 publicados.
 
 Uso:  python3 construir_producao.py REPO SAIDA
   REPO  = pasta do repositório ccnavarro25-gif/siga-actualizacoes (precisa dos ficheiros 2.1.29)
@@ -11,10 +11,10 @@ e os versao*.json têm de ser assinados com a chave Ed25519 da CCM, como nas ver
 """
 import os, sys, json, shutil, subprocess, hashlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
-os.environ['SIGA_NIVEL'] = '36'
+os.environ['SIGA_NIVEL'] = '37'
 sys.path.insert(0, AQUI)
 import aplicar
-VER, COD, VER_DONO, COD_DONO = '2.1.36', 76, '1.9.33', 63
+VER, COD, VER_DONO, COD_DONO = '2.1.37', 77, '1.9.34', 64
 REPO, OUT = sys.argv[1], sys.argv[2]
 APKTOOL = os.environ.get('APKTOOL', 'apktool.jar')
 os.makedirs(OUT + '/computador', exist_ok=True); os.makedirs(OUT + '/telemovel', exist_ok=True)

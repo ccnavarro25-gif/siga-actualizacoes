@@ -7,7 +7,8 @@ from defs import P, PAG_MIGRA, DIVIDA, CONTAB_PAG_RE, CONTAB_PAG_NEW, INICIO
 from v32 import P32, INSC
 from v33 import ROUP33, AREAS33, TEL33, PERFIS33
 from v36 import P36
-NIVEL = int(os.environ.get('SIGA_NIVEL', '36'))
+from v37 import P37
+NIVEL = int(os.environ.get('SIGA_NIVEL', '37'))
 EXTRA_JS = []   # (ficheiro, nível mínimo)
 EXTRA_JS.append(('siga-precos.js', 32))
 EXTRA_JS.append(('siga-menus.js', 33))
@@ -47,6 +48,8 @@ def patch_mod(mid, h):
         m = re.search(CONTAB_PAG_RE, h, re.S)
         if not m: raise SystemExit('contabilidade: bloco pagamentos não encontrado')
         h = h[:m.start()] + CONTAB_PAG_NEW + h[m.end():]
+    if NIVEL >= 37:
+        for old, new, n in P37.get(mid, []): h = rep(h, old, new, n, mid + ':37')
     return h
 
 def patch_data(html, did):

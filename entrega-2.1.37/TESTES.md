@@ -1,3 +1,19 @@
+# Testes da 2.1.37 (salários) — 20/12/2026
+Feito com dados fictícios (3 pessoas em 2 unidades, IRPS no contrato de 2), com os módulos rh, contabilidade, auditfin e financas
+a correr num simulador (jsdom) e as imagens tiradas num Electron 33 (Linux), não num Windows nem num telemóvel a sério.
+Scripts e resultado: codigo/testes37/ (cenario.js, run.js, resultado.txt).
+- Folha de Novembro registada com a 2.1.36 (forma antiga) e aberta na 2.1.37: Finanças iguais; Contabilidade com o mesmo total de gastos
+  (66 400), só o INSS passa de 6.3.9 para 6.2.3. ✔
+- Folha de Dezembro pela forma nova: Finanças só com os 3 líquidos (61 850); DR de Dezembro com 6.2.1 = 68 500 (bruto) e 6.2.3 = 2 600 (4%);
+  4.4.1 = 4 700 e 4.4.2 = 4 550 a crédito até se pagar; 4.5.1 saldada pelos salários pagos. Débitos = créditos; Balanço equilibrado. ✔
+- Registar a mesma folha duas vezes: continuam 3 salários em Finanças. ✔
+- Marcar pago INSS e IRPS: entram as saídas 4 550 e 4 700 em Finanças; 4.4.1 e 4.4.2 ficam a zero. «desfazer» retira a saída e repõe a dívida. ✔
+- Marcar pago o INSS de uma folha antiga: não lança nada em Finanças (como antes). ✔
+- Lançamento manual antigo na conta 4.4: passa a 4.4.9 e os totais do balancete continuam iguais. ✔
+- Auditoria Financeira de Dezembro: sem alertas; folha (61 850) = saídas de salários em Finanças (61 850). ✔
+- Módulos rh e contabilidade do telemóvel iguais letra a letra aos do computador; os outros módulos e o index iguais aos da 2.1.36. ✔
+Não testado: instalação real no Windows e no telemóvel; a faixa «Para tratar hoje» da página inicial não avisa o IRPS (só o INSS, como antes).
+
 # O que foi testado e o que não foi
 
 ## Onde se testou
