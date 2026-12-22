@@ -1,16 +1,16 @@
 {
- "versao": "1.3",
- "cod": 13,
+ "versao": "1.5",
+ "cod": 15,
  "data": "2026-12-22",
- "html": "xitolo-1.3.html",
- "sha256": "2fbd93970b683e0d85f3d7a2e0c8f975b00f3eaa6da06df2fded8e86003b9732",
- "tamanho": 842299,
- "apk": "XITOLO-APP-v1.3.apk",
- "apk_cod": 4,
+ "html": "xitolo-1.5.html",
+ "sha256": "ec5fc9dea39f35aec2311604a6ed5e6ece91756d04a50f7685866878a0dd2fa9",
+ "tamanho": 859728,
+ "apk": "XITOLO-APP-v1.5.apk",
+ "apk_cod": 6,
  "apk_min": 4,
  "notas": [
-  "Leitura do código de barras corrigida: se a câmara em directo não abrir, usa a câmara do telemóvel e lê o código da foto",
-  "Fotos dos produtos também pela câmara do telemóvel",
-  "Mostra o motivo quando a câmara não abre"
+  "Ler papéis escritos à mão pela câmara: listas de produtos e de despesas, com conferência antes de gravar",
+  "Câmara do código de barras corrigida: se não aparecer imagem, passa sozinha para a foto",
+  "Letra fixa e profissional em todos os telemóveis"
  ]
 }
