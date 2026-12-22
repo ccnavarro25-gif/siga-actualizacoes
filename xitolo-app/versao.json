@@ -1,16 +1,17 @@
 {
- "versao": "1.5",
- "cod": 15,
+ "versao": "1.6",
+ "cod": 16,
  "data": "2026-12-22",
- "html": "xitolo-1.5.html",
- "sha256": "ec5fc9dea39f35aec2311604a6ed5e6ece91756d04a50f7685866878a0dd2fa9",
- "tamanho": 859728,
- "apk": "XITOLO-APP-v1.5.apk",
- "apk_cod": 6,
+ "html": "xitolo-1.6.html",
+ "sha256": "705b023a9b6d4d44447599c4d970a5a109fdd269dcb5fbdba9320f4e88b9dc0e",
+ "tamanho": 878510,
+ "apk": "XITOLO-APP-v1.6.apk",
+ "apk_cod": 7,
  "apk_min": 4,
  "notas": [
-  "Ler papéis escritos à mão pela câmara: listas de produtos e de despesas, com conferência antes de gravar",
-  "Câmara do código de barras corrigida: se não aparecer imagem, passa sozinha para a foto",
-  "Letra fixa e profissional em todos os telemóveis"
+  "Perfis e permissões: Dono(a), Gerente, Caixa, Profissional, Repositor(a) e Contabilista, com interruptores por permissão e perfis próprios",
+  "Pedir autorização com a palavra-passe de quem tem a permissão, registado no histórico",
+  "Ler papel: a câmara pede autorização e, se não abrir, usa a câmara do aplicativo",
+  "Botão da câmara só com o ícone 📷"
  ]
 }
