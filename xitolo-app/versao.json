@@ -1,0 +1,17 @@
+{
+ "versao": "1.1",
+ "cod": 11,
+ "data": "2026-12-22",
+ "html": "xitolo-1.1.html",
+ "sha256": "60ce9044b98de380f9ada839aa6c6838107c3302f07745e11f21b9b40b4e7c91",
+ "tamanho": 823564,
+ "apk": "XITOLO-APP-v1.1.apk",
+ "apk_cod": 2,
+ "apk_min": 2,
+ "notas": [
+  "Despesas fixas e variáveis, com aviso dos pagamentos",
+  "Gráficos de área com duas cores: entradas e despesas",
+  "Menus e botões em relevo, como no modelo escolhido",
+  "Ponto de equilíbrio no relatório"
+ ]
+}
