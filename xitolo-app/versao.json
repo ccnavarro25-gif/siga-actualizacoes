@@ -1,17 +1,17 @@
 {
- "versao": "2.0",
- "cod": 20,
+ "versao": "2.1",
+ "cod": 21,
  "data": "2026-12-23",
- "html": "xitolo-2.0.html",
- "sha256": "ed4191866f4598c1cf8afc94d48a36f0e9dba7caa3d9ea6da9ff4ef535079370",
- "tamanho": 969382,
- "apk": "XITOLO-APP-v2.0.apk",
- "apk_cod": 11,
+ "html": "xitolo-2.1.html",
+ "sha256": "c4c9c5a67031e2b4c5c9d2f0fb5bb4ddc9385a39ccfa47c8eee8ef9a49b83754",
+ "tamanho": 969391,
+ "apk": "XITOLO-APP-v2.1.apk",
+ "apk_cod": 12,
  "apk_min": 4,
  "notas": [
-  "Nuvem da CCM: sincronização de 30 em 30 segundos, vários telemóveis na mesma loja e vendas vistas à distância",
-  "Funciona sem internet e envia tudo quando a ligação volta",
-  "Cópias diárias no servidor durante 30 dias",
-  "Séries de facturação próprias de cada telemóvel"
+  "Recibo das lojas sem impostos igual ao de antes",
+  "Bloqueio automático desligado por omissão (liga-se em Definições, se a loja quiser)",
+  "Nuvem da CCM, vários telemóveis e cópias diárias no servidor",
+  "Impressora Bluetooth, gaveta e cópia automática no telemóvel"
  ]
 }
