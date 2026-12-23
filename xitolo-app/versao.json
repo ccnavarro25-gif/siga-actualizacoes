@@ -1,19 +1,16 @@
 {
- "versao": "1.8",
- "cod": 18,
+ "versao": "1.9",
+ "cod": 19,
  "data": "2026-12-23",
- "html": "xitolo-1.8.html",
- "sha256": "f3a64353187c31d2d55d849cff9b908c4dafa6638d62aa76a24b6ee2b1e2fb7c",
- "tamanho": 944398,
- "apk": "XITOLO-APP-v1.8.apk",
- "apk_cod": 9,
+ "html": "xitolo-1.9.html",
+ "sha256": "798cb4ac6d42b842a5c844eef99adbce4ae06f271ac93592cec8b055f45fdd1e",
+ "tamanho": 952940,
+ "apk": "XITOLO-APP-v1.9.apk",
+ "apk_cod": 10,
  "apk_min": 4,
  "notas": [
-  "Ecrãs novos: telemóvel deitado, tablet e computador; tamanho da letra e modo escuro",
-  "Bloqueio automático e PIN de operador",
-  "Pagamento misto, promoções e produtos a peso (kg)",
-  "Compras a crédito e dívidas a fornecedores, contagem de inventário, lotes e validades, etiquetas com código de barras",
-  "IVA / ISPC, NUIT, factura-recibo com série, notas de crédito, factura A4, proformas e ficheiro mensal para a AT",
-  "Câmara corrigida no código de barras e no Ler papel"
+  "Impressora térmica Bluetooth (58 e 80 mm): talão com logotipo e acentos, impressão automática no fim da venda",
+  "Gaveta de dinheiro que abre nas vendas em numerário",
+  "Cópia de segurança automática no telemóvel (pasta Download/XITOLO)"
  ]
 }
