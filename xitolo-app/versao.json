@@ -1,17 +1,16 @@
 {
- "versao": "2.1",
- "cod": 21,
- "data": "2026-12-23",
- "html": "xitolo-2.1.html",
- "sha256": "c4c9c5a67031e2b4c5c9d2f0fb5bb4ddc9385a39ccfa47c8eee8ef9a49b83754",
- "tamanho": 969391,
- "apk": "XITOLO-APP-v2.1.apk",
- "apk_cod": 12,
+ "versao": "2.2",
+ "cod": 22,
+ "data": "2026-12-24",
+ "html": "xitolo-2.2.html",
+ "sha256": "7caf9fbeb338aa56f15030d2fe62bd2f1768e9e297c545273017995649020b15",
+ "tamanho": 991952,
+ "apk": "XITOLO-APP-v2.2.apk",
+ "apk_cod": 13,
  "apk_min": 4,
  "notas": [
-  "Recibo das lojas sem impostos igual ao de antes",
-  "Bloqueio automático desligado por omissão (liga-se em Definições, se a loja quiser)",
-  "Nuvem da CCM, vários telemóveis e cópias diárias no servidor",
-  "Impressora Bluetooth, gaveta e cópia automática no telemóvel"
+  "Licença do aplicativo: 30 dias de experiência e activação com código da CCM (Definições › Licença)",
+  "Recuperação de acesso por e-mail: o administrador regista o e-mail e, se se esquecer da palavra-passe, recebe um código da CCM",
+  "Janelas do ecrã de entrada sempre visíveis"
  ]
 }
