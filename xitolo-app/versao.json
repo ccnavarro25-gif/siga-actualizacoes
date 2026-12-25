@@ -1,23 +1,16 @@
 {
- "versao": "2.5",
- "cod": 25,
+ "versao": "2.6",
+ "cod": 26,
  "data": "2026-12-25",
- "html": "xitolo-2.5.html",
- "sha256": "caa4ca1005f63786ce219c67e89b2cd8ab0496bde241c7eecc31e6d5c4db7e20",
- "tamanho": 1211390,
- "apk": "XITOLO-APP-v2.5.apk",
- "apk_cod": 16,
+ "html": "xitolo-2.6.html",
+ "sha256": "53bfcc825d7cb2b45ea67317644103722dbeb4cdfc1d43348f8d3eb0ac50736b",
+ "tamanho": 1216857,
+ "apk": "XITOLO-APP-v2.6.apk",
+ "apk_cod": 17,
  "apk_min": 4,
  "notas": [
-  "Referência do M-Pesa e e-Mola na venda, aviso de referência repetida e conferência no fecho da caixa",
-  "Sugestão de compras: para quantos dias chega cada produto e quanto comprar",
-  "Resumo do dia para o dono pelo WhatsApp",
-  "Primeiros passos guiados e modo demonstração",
-  "Cópia no Google Drive",
-  "Contas a pagar a fornecedores com data",
-  "Importar produtos do Excel",
-  "Catálogo em imagem para partilhar",
-  "Encomendas",
-  "Olho para ver o PIN e a palavra-passe"
+  "Pagamentos M-Pesa e e-Mola: cole o SMS inteiro e o aplicativo tira o código e o valor sozinho",
+  "Aviso quando o valor do SMS não bate com a venda",
+  "Conferência no fecho da caixa mostra se cada SMS bateu certo"
  ]
 }
