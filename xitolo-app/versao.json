@@ -1,21 +1,17 @@
 {
- "versao": "2.3",
- "cod": 23,
+ "versao": "2.4",
+ "cod": 24,
  "data": "2026-12-25",
- "html": "xitolo-2.3.html",
- "sha256": "cb5d24d6c9dfa63b37e65bcbb3ce927d60b12ed223378bfab347d66f777c54c8",
- "tamanho": 1116248,
- "apk": "XITOLO-APP-v2.3.apk",
- "apk_cod": 14,
+ "html": "xitolo-2.4.html",
+ "sha256": "2f5449d58e49f9efb98608e83525351f0b93c1eacb3079827626a871b3958f58",
+ "tamanho": 1164242,
+ "apk": "XITOLO-APP-v2.4.apk",
+ "apk_cod": 15,
  "apk_min": 4,
  "notas": [
-  "Recibo em fotografia, completo e com o logotipo, enviado direto para o WhatsApp do cliente",
-  "Serviços separados da loja: Cobrar serviços por categoria e tipo, stock dos materiais e relatório próprio",
-  "Profissionais, comissões, pacotes, sinal na marcação e agenda por profissional",
-  "Clientes com aniversário, ficha técnica e fotos",
-  "Agenda no Início com feriados, datas comemorativas e ideias de promoção",
-  "Promoções por datas e central de mensagens em flyer",
-  "Caixa abre ao vender e pede fecho de um dia para o outro",
-  "Botão voltar volta ao ecrã anterior"
+  "Vales-oferta, gorjetas, aluguer de cadeira e metas do mês por profissional",
+  "Cartão de fidelidade, clientes que deixaram de vir, avaliação das clientes e lista de espera",
+  "Ícones coloridos e novos ícones de dinheiro; Definições com engrenagem",
+  "Mais vida: festejos, Início que muda com o dia, frases de incentivo, cores e desenhos"
  ]
 }
