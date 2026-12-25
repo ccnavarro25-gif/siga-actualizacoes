@@ -1,16 +1,21 @@
 {
- "versao": "2.2",
- "cod": 22,
- "data": "2026-12-24",
- "html": "xitolo-2.2.html",
- "sha256": "7caf9fbeb338aa56f15030d2fe62bd2f1768e9e297c545273017995649020b15",
- "tamanho": 991952,
- "apk": "XITOLO-APP-v2.2.apk",
- "apk_cod": 13,
+ "versao": "2.3",
+ "cod": 23,
+ "data": "2026-12-25",
+ "html": "xitolo-2.3.html",
+ "sha256": "cb5d24d6c9dfa63b37e65bcbb3ce927d60b12ed223378bfab347d66f777c54c8",
+ "tamanho": 1116248,
+ "apk": "XITOLO-APP-v2.3.apk",
+ "apk_cod": 14,
  "apk_min": 4,
  "notas": [
-  "Licença do aplicativo: 30 dias de experiência e activação com código da CCM (Definições › Licença)",
-  "Recuperação de acesso por e-mail: o administrador regista o e-mail e, se se esquecer da palavra-passe, recebe um código da CCM",
-  "Janelas do ecrã de entrada sempre visíveis"
+  "Recibo em fotografia, completo e com o logotipo, enviado direto para o WhatsApp do cliente",
+  "Serviços separados da loja: Cobrar serviços por categoria e tipo, stock dos materiais e relatório próprio",
+  "Profissionais, comissões, pacotes, sinal na marcação e agenda por profissional",
+  "Clientes com aniversário, ficha técnica e fotos",
+  "Agenda no Início com feriados, datas comemorativas e ideias de promoção",
+  "Promoções por datas e central de mensagens em flyer",
+  "Caixa abre ao vender e pede fecho de um dia para o outro",
+  "Botão voltar volta ao ecrã anterior"
  ]
 }
