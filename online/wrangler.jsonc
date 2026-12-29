@@ -1,0 +1,9 @@
+{
+  "name": "siga-online",
+  "main": "ponte.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "vars": { "CCM_PUBLICA": "PDw23mjOhYetPD03W/0O3M9+VCFTdE9MQa8ln5l5L0Q=" },
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }]
+}
