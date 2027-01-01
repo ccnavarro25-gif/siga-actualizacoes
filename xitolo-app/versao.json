@@ -1,17 +1,17 @@
 {
- "versao": "2.7",
- "cod": 27,
+ "versao": "2.8",
+ "cod": 28,
  "data": "2027-01-02",
- "html": "xitolo-2.7.html",
- "sha256": "3c024c8bc2ac57da2e7d68648046e64e8ad17cd60bb43b25a5463c9cff8af4d6",
- "tamanho": 1230502,
- "apk": "XITOLO-APP-v2.7.apk",
- "apk_cod": 18,
+ "html": "xitolo-2.8.html",
+ "sha256": "45dca14eb5550724e43ff8ed3c7f9b2b690263d856e84290e4a967e57ba4e7d2",
+ "tamanho": 1242583,
+ "apk": "XITOLO-APP-v2.8.apk",
+ "apk_cod": 19,
  "apk_min": 4,
  "notas": [
-  "Caixa de supermercado em tablet deitado e computador (opção em Definições): lista da venda fixa, total sempre à vista e teclas F2, F4, F6, F8 e F9",
-  "Venda a dinheiro (VD) à escolha no lugar da factura-recibo",
-  "Recibo (RC) numerado quando o cliente paga o fiado, em talão ou A4",
-  "Logotipo a preto e branco afinado para a impressora térmica"
+  "Talho e rastreabilidade da carne (ligar em Definições): recepção, desmanche em cortes, custo por kg e origem de cada corte",
+  "Lista PLU para configurar a balança de etiquetas",
+  "Cópia automática de 30 em 30 segundos quando há alterações",
+  "Quem tem o perfil de caixa entra directamente em Vender"
  ]
 }
