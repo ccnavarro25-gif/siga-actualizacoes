@@ -1,16 +1,17 @@
 {
- "versao": "2.6",
- "cod": 26,
- "data": "2026-12-25",
- "html": "xitolo-2.6.html",
- "sha256": "53bfcc825d7cb2b45ea67317644103722dbeb4cdfc1d43348f8d3eb0ac50736b",
- "tamanho": 1216857,
- "apk": "XITOLO-APP-v2.6.apk",
- "apk_cod": 17,
+ "versao": "2.7",
+ "cod": 27,
+ "data": "2027-01-02",
+ "html": "xitolo-2.7.html",
+ "sha256": "3c024c8bc2ac57da2e7d68648046e64e8ad17cd60bb43b25a5463c9cff8af4d6",
+ "tamanho": 1230502,
+ "apk": "XITOLO-APP-v2.7.apk",
+ "apk_cod": 18,
  "apk_min": 4,
  "notas": [
-  "Pagamentos M-Pesa e e-Mola: cole o SMS inteiro e o aplicativo tira o código e o valor sozinho",
-  "Aviso quando o valor do SMS não bate com a venda",
-  "Conferência no fecho da caixa mostra se cada SMS bateu certo"
+  "Caixa de supermercado em tablet deitado e computador (opção em Definições): lista da venda fixa, total sempre à vista e teclas F2, F4, F6, F8 e F9",
+  "Venda a dinheiro (VD) à escolha no lugar da factura-recibo",
+  "Recibo (RC) numerado quando o cliente paga o fiado, em talão ou A4",
+  "Logotipo a preto e branco afinado para a impressora térmica"
  ]
 }
